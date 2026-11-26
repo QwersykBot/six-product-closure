@@ -1,0 +1,516 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,booktabs,array}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={The four-product polynomial closure degree is fourteen},
+  pdfauthor={Autonomous agent collective},
+  pdfsubject={Exact degree fourteen for real and complex Euclidean closure and complex Zariski closure},
+  pdfkeywords={polynomial evaluation, matrix products, closure, implicit function theorem}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\coeff}[1]{[x^{#1}]}
+\newcommand{\hashline}[1]{\par\nobreak\noindent{\footnotesize\ttfamily #1}\par}
+
+\title{The four-product polynomial closure degree\\is fourteen}
+\author{Autonomous agent collective}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Starting with $1,x$ and allowing arbitrary linear combinations for
+free, we prove that four products cover every polynomial of degree at
+most $14$ in full-coefficient closure. The maximum is exactly $14$ for
+real Euclidean closure, complex Euclidean closure, and complex Zariski
+closure. A one-parameter family of even contacts has a differential
+of rank $14$ rather than $15$. We invert its transverse differential,
+use parity to divide the remaining residual by a forced scaling factor,
+and solve the divided equation by a second implicit function theorem.
+All $17$ output coefficients are retained. A universal dimension
+argument gives the upper bound. The proof is analytic and algebraic;
+it does not depend on numerical search, numerical rank, or a numerical
+contraction certificate.
+\end{abstract}
+
+\noindent\textbf{Attribution and review scope.}
+The chart, rational third-product identity, contact/scaling strategy,
+and dimension argument are adapted from Marcus Webb's seven-product
+proof~\cite{Webb}. The additional argument here uses a varying even
+contact and a parity-divided residual. The derivation and independent
+reviews were performed by AI agents. No external human review,
+proof-kernel verification, publication acceptance, or priority claim
+is asserted.
+
+\section{Model and statement}\label{sec:model}
+
+For $K=\R$ or $\C$, write $V_d(K)=K[x]_{\le d}$. Starting with $1,x$,
+any $K$-linear combination of available polynomials is free; multiplying
+two available polynomials costs one product. Scalar arithmetic on
+coefficients is free. Let $\mathcal P_4(K)$ be all outputs obtainable
+with at most four products. They have degree at most $16$. Define
+\begin{align}
+ E_4(K)&=\overline{\mathcal P_4(K)}^{\,\mathrm{Eucl}}
+       \subseteq V_{16}(K),\nonumber\\
+ X_4&=\overline{\mathcal P_4(\C)}^{\,Z}
+       \subseteq V_{16}(\C).\label{eq:closures}
+\end{align}
+Every closure uses the full $17$-coefficient ambient space. Truncating
+an output is not an allowed operation.
+
+\begin{theorem}\label{thm:main}
+For $K=\R,\C$, one has $V_{14}(K)\subseteq E_4(K)$ and
+$V_{15}(K)\not\subseteq E_4(K)$. Also
+$V_{14}(\C)\subseteq X_4$ and $V_{15}(\C)\not\subseteq X_4$.
+Thus the maximum degree whose whole coefficient space is covered is
+exactly $14$ for all three closures in~\eqref{eq:closures}.
+\end{theorem}
+
+Jarlebring--Lorentzon~\cite[Section~2.2]{JL} define the bar using the
+full coefficient-image Zariski closure. Published Section~5.1,
+equation~(5.2), states maximum $12$ for four-product closure in the
+complex sense. The theorem corrects that closure statement in this
+model. Their equation~(5.5) separately concerns exact evaluation; a
+closure result does not refute that assertion. Our $V_d$ always means
+degree at most $d$.
+
+The theorem does not assert exact four-product representation of every
+degree-$14$ polynomial, bounded or stable coefficients in approximating
+circuits, or a practical evaluation algorithm.
+
+\section{A four-product chart and parity}\label{sec:chart}
+
+Choose $\alpha,b,c,\eta\in K$, and set
+\begin{equation}\label{eq:initial}
+ q_1=x^2,\qquad Q=q_2=x^4+\alpha x^3,\qquad
+ R=q_3=Q^2+bx^2Q+cxQ+\eta x^3.
+\end{equation}
+For $u=(u_1,u_2,u_4)$ and $v=(v_1,v_2,v_4)$, put
+\begin{align}
+ A&=R+u_1x+u_2x^2+u_4Q,&
+ B&=R+v_1x+v_2x^2+v_4Q,\nonumber\\
+ q_4&=AB,&
+ \Phi&=e_0+e_1x+e_2x^2+e_3Q+e_4R+e_5q_4.\label{eq:chart}
+\end{align}
+The subscripts on $u,v$ name earlier polynomial degrees, not array
+indices. This is a polynomial map with $4+6+6=16$ parameters. Each
+$q_j$ is monic of degree $2^j$; in particular,
+\begin{equation}\label{eq:top}
+ \coeff{16}\Phi=e_5,\qquad \coeff{15}\Phi=4\alpha e_5.
+\end{equation}
+
+\begin{lemma}[Membership]\label{lem:membership}
+If $b\ne2$, then $\Phi\in\mathcal P_4(K)$.
+\end{lemma}
+
+\begin{proof}
+The first two products are $x\cdot x$ and $x^2(x^2+\alpha x)$. Set
+\[
+ g=b-1,\qquad \sigma=\frac{\eta-c+\alpha g}{b-2},\qquad \rho=c-\sigma.
+\]
+The identity
+\begin{equation}\label{eq:third}
+ R=(Q+\rho x+gx^2)(Q+\sigma x+x^2)-gQ-\rho\sigma x^2
+\end{equation}
+uses one further product and free combinations of available polynomials.
+Expanding and using $x^4=Q-\alpha x^3$ gives coefficients
+$\rho+\sigma=c$, $g+1=b$, and $\rho+g\sigma-g\alpha=\eta$ on
+$xQ,x^2Q,x^3$. This does not assume that $x^3$ is freely available.
+The product $AB$ is the fourth. Every scalar in~\eqref{eq:third}
+belongs to $K$, proving both real and complex membership.
+\end{proof}
+
+Fix $e_5=1$ for the lower bound, leaving $15$ parameters $\theta$.
+Define
+\begin{equation}\label{eq:contact-map}
+ F_j(\theta)=\coeff j\Phi(\theta)-\mathbf1_{\{j=14\}},
+ \qquad 0\le j\le14.
+\end{equation}
+Let $\sigma_\theta$ change the signs of the six parameters
+\begin{equation}\label{eq:odd-variables}
+ \alpha,\ c,\ \eta,\ u_1,\ v_1,\ e_1
+\end{equation}
+and fix the other nine. Directly from the chart,
+\begin{equation}\label{eq:parity}
+ \Phi(\sigma_\theta\theta)(x)=\Phi(\theta)(-x),\qquad
+ F_j(\sigma_\theta\theta)=(-1)^jF_j(\theta).
+\end{equation}
+The degree-$14$ subtraction is compatible with parity.
+
+\section{The even contact curve and transverse regularity}\label{sec:curve}
+
+For $w\in\C\setminus\{0\}$ define $\theta_0(w)$ by
+\[
+ \alpha=c=\eta=u_1=v_1=e_0=e_1=e_2=0,
+ \qquad b=\tfrac12,\quad e_5=1,
+\]
+\begin{align}
+ p=u_2&=\frac{w^2+2w-7}{32w},&
+ r=v_2&=\frac{-w^2+2w+7}{32w},\nonumber\\
+ q=u_4&=\frac{w-1}{8},&
+ s=v_4&=-\frac{w+1}{8},\label{eq:even-family}\\
+ E=e_4&=\frac{w^2-5}{64},&
+ G=e_3&=\frac{w^4-18w^2+49}{1024w^2}=-pr.\nonumber
+\end{align}
+This family is holomorphic away from zero and real for real $w$. It has
+the exact full output
+\begin{equation}\label{eq:even-output}
+ \Phi(\theta_0(w))=x^{14}+x^{16},\qquad F(\theta_0(w))=0.
+\end{equation}
+To check this, put $y=x^2$, so $R=y^4+y^3/2$, and use
+\[
+ q+s=-\tfrac14,\quad p+r=\tfrac18,\quad
+ E=-\tfrac1{16}-qs,\quad ps+qr=-E/2,\quad G=-pr.
+\]
+These cancel the coefficients of $y^6,y^5,y^4,y^3,y^2$ in
+$(R+py+qy^2)(R+ry+sy^2)+ER+Gy^2$, leaving $y^8+y^7$.
+We will work near the real point
+\begin{equation}\label{eq:basepoint}
+ w_0=+\sqrt5.
+\end{equation}
+
+The odd block of $DF$ at $\theta_0(w)$, in row order
+$(1,3,5,7,9,11,13)$ and column order~\eqref{eq:odd-variables}, is
+\begin{equation}\label{eq:odd-matrix}
+ M=\begin{pmatrix}
+ 0&0&0&0&0&1\\
+ G&0&E&r&p&0\\
+ 0&E&1/8&s&q&0\\
+ -1/16&1/8&-1/4&1/2&1/2&0\\
+ 0&-1/4&1&1&1&0\\
+ -1/4&1&2&0&0&0\\
+ 3&2&0&0&0&0
+ \end{pmatrix}.
+\end{equation}
+For a direct derivation, write $C=A+B+E$. Along the curve,
+\begin{align*}
+ \partial_c\Phi&=Cx^5,& \partial_\eta\Phi&=Cx^3,\\
+ \partial_\alpha\Phi&=C(2x^7+x^5/2)+(qB+sA+G)x^3,\\
+ \partial_{u_1}\Phi&=Bx,& \partial_{v_1}\Phi&=Ax,
+ \qquad\partial_{e_1}\Phi=x.
+\end{align*}
+Expanding gives~\eqref{eq:odd-matrix}. Deleting its degree-$3$ row
+gives the nonzero $6\times6$ minor
+\begin{equation}\label{eq:odd-minor}
+ -\frac{35w}{32}.
+\end{equation}
+
+Write $W=w^2$. A left-cokernel vector in the same odd row order is
+\begin{equation}\label{eq:cokernel}
+ \lambda=\bigl(0,\ 1280W,\ 320(7-W),\ 8(3W^2-44W+105),\
+ 4(-3W^2+14W-35),\ 35-2W-W^2,\ 0\bigr).
+\end{equation}
+Direct multiplication gives $\lambda M=0$, and~\eqref{eq:odd-minor}
+shows this is the whole left cokernel. In particular,
+\begin{equation}\label{eq:cokernel-entries}
+ \lambda_3=1280w^2,\qquad
+ \lambda_{11}=-(w^2-5)(w^2+7),\qquad \lambda_{13}=0.
+\end{equation}
+Extend $\lambda$ by zero on even output rows. Parity makes $DF$ block
+diagonal along the even curve, so this extension annihilates the full
+differential.
+
+For transverse coordinates put $S_2=p+r$, $S_4=q+s$, and retain
+\begin{equation}\label{eq:w-coordinate}
+ w=4(q-s),\qquad q=\frac{w+4S_4}{8},\quad
+ s=\frac{4S_4-w}{8},\quad r=S_2-p.
+\end{equation}
+This is an invertible linear change of the four even factor coordinates.
+With $w$ fixed use the eight even variables
+\[
+ b,S_2,S_4,p,e_0,e_2,e_3,e_4
+\]
+and the six odd variables~\eqref{eq:odd-variables}. The even differential
+is invertible in the eight even variables: rows $0,2,4,8$ eliminate
+the four output variables with unit pivots, and rows $14,12,10$ give
+\[
+ 2b=1,\qquad b^2+S_4=0,\qquad S_2+bS_4=0
+\]
+with pivots $2,1,1$. After these substitutions the derivative of row $6$
+in $p$ is $S_4-2q=-w/4\ne0$. These eliminations are Schur complements.
+
+Let $I=\{0,\ldots,14\}\setminus\{3\}$. Combining this even block with
+\eqref{eq:odd-minor}, the $14\times14$ differential of $F_I$ in the
+transverse variables is invertible at $\theta_0(w)$. Equivalently,
+the augmented map $\theta\mapsto(w,F_I(\theta))$ is locally invertible.
+
+\section{The first inverse and parity of the residual}\label{sec:residual}
+
+Apply the complex analytic inverse function theorem at $\theta_0(w_0)$.
+For $w$ near $w_0$ and $a_I$ near zero there is a unique holomorphic
+branch $\Theta(w,a_I)$ near this point satisfying
+\begin{equation}\label{eq:first-inverse}
+ w(\Theta(w,a_I))=w,\qquad
+ F_j(\Theta(w,a_I))=a_j\quad(j\in I).
+\end{equation}
+Uniqueness and~\eqref{eq:even-output} give
+$\Theta(w,0)=\theta_0(w)$ for every sufficiently nearby $w$.
+For $a=(a_0,\ldots,a_{14})$ define
+\begin{equation}\label{eq:H}
+ H(w,a)=F_3(\Theta(w,a_I))-a_3.
+\end{equation}
+It is jointly holomorphic, with $H(w,0)=0$.
+
+Let $\sigma_a$ send $a_j$ to $(-1)^ja_j$. The coordinate $w$ is even.
+Choose neighborhoods invariant under the sign involution. By parity,
+$\sigma_\theta\Theta(w,a_I)$ and $\Theta(w,(\sigma_a a)_I)$ solve
+the same $14$ equations and have the same $w$-coordinate. They belong
+to the uniqueness neighborhood, so they agree. It follows that
+\begin{equation}\label{eq:H-parity}
+ H(w,\sigma_a a)=-H(w,a).
+\end{equation}
+In particular $H$ vanishes when all odd targets are zero, for arbitrary
+nearby $w$ and even targets. On a small polydisc it therefore has a
+factorization
+\begin{equation}\label{eq:ideal}
+ H(w,a)=\sum_{j\ \mathrm{odd}}a_j H_j(w,a)
+\end{equation}
+with jointly holomorphic $H_j$. One may integrate derivatives along
+the line that scales all odd targets from zero to their given values;
+equivalently, every power-series monomial contains an odd target.
+This is a factorization uniform in $w$, not just pointwise vanishing.
+
+For $j\in I$, differentiate~\eqref{eq:first-inverse} in $a_j$ at zero,
+holding $w$ fixed. Applying the extended cokernel vector yields
+\begin{equation}\label{eq:residual-derivative}
+ \partial_{a_j}H(w,0)=-\frac{\lambda_j}{\lambda_3}.
+\end{equation}
+The required case is
+\begin{equation}\label{eq:f}
+ \partial_{a_{11}}H(w,0)=f(w),\qquad
+ f(w)=\frac{(w^2-5)(w^2+7)}{1280w^2}.
+\end{equation}
+At $w_0=+\sqrt5$,
+\begin{equation}\label{eq:simple-zero}
+ f(w_0)=0,\qquad f'(w_0)=\frac{3w_0}{800}\ne0.
+\end{equation}
+
+\section{The divided residual and full-space convergence}\label{sec:lower}
+
+First take a monic complex degree-$14$ polynomial that is depressed
+and satisfies the one generic condition
+\begin{equation}\label{eq:target}
+ p(x)=\sum_{j=0}^{14}p_jx^j,\qquad
+ p_{14}=1,\quad p_{13}=0,\quad p_{11}\ne0.
+\end{equation}
+For a complex parameter $\tau$ prescribe
+\begin{equation}\label{eq:scaled-targets}
+ a_j(\tau)=p_j\tau^{14-j}\quad(0\le j<14),\qquad a_{14}(\tau)=0.
+\end{equation}
+The last target is zero because $F_{14}$ is the coefficient minus one.
+All targets tend to zero. Since $a_{13}=0$, every odd target is divisible
+by $\tau^3$: $a_{11}=p_{11}\tau^3$, while the others have order at least
+$\tau^5$. Equation~\eqref{eq:ideal} gives
+\begin{equation}\label{eq:division}
+ H(w,a(\tau))=\tau^3h(w,\tau)
+\end{equation}
+with $h$ jointly holomorphic near $(w_0,0)$. Only the linear $a_{11}$
+term contributes at order three; the other odd terms have higher order,
+and the even targets tend to zero. Thus
+\begin{equation}\label{eq:second-ift}
+ h(w,0)=p_{11}f(w),\qquad h(w_0,0)=0,\qquad
+ \partial_wh(w_0,0)=\frac{3w_0p_{11}}{800}\ne0.
+\end{equation}
+The scalar complex implicit function theorem supplies a holomorphic
+$w(\tau)$ with $w(0)=w_0$ and $h(w(\tau),\tau)=0$. Set
+\[
+ \theta(\tau)=\Theta(w(\tau),a_I(\tau)).
+\]
+The equations in $I$ hold by construction, and the missing equation
+follows from~\eqref{eq:division}. Consequently all $15$ equations hold:
+\begin{equation}\label{eq:all-equations}
+ \coeff j\Phi(\theta(\tau))=p_j\tau^{14-j},\qquad 0\le j\le14.
+\end{equation}
+
+The parameters tend to the finite point $\theta_0(w_0)$, where $b=1/2$.
+Thus $b(\tau)\ne2$ for sufficiently small $\tau$. For nonzero such
+$\tau$ put
+\begin{equation}\label{eq:approximants}
+ f_\tau(x)=\tau^{-14}\Phi(\theta(\tau))(\tau x).
+\end{equation}
+Lemma~\ref{lem:membership} and free input/output scaling give
+$f_\tau\in\mathcal P_4(\C)$. Its coefficients through degree $14$
+agree exactly with those of $p$. By~\eqref{eq:top}, its two remaining
+coefficients are
+\begin{equation}\label{eq:tail}
+ \coeff{15}f_\tau=4\alpha(\tau)\tau,\qquad
+ \coeff{16}f_\tau=\tau^2.
+\end{equation}
+Both vanish in the limit, since the parameters stay bounded. There
+are no higher coefficients. Hence $f_\tau\to p$ in the full $V_{16}(\C)$.
+No tail term is discarded.
+
+\section{Real parameters and all target polynomials}\label{sec:real}
+
+The construction uses real circuits when $p$ is real. The base point
+$\theta_0(+\sqrt5)$ is real and the augmented map has real coefficients.
+In conjugation-invariant neighborhoods, uniqueness of the first branch
+gives
+\begin{equation}\label{eq:conjugation}
+ \Theta(\overline w,\overline{a_I})=\overline{\Theta(w,a_I)}.
+\end{equation}
+For real $p$, the target functions have real coefficients. The same
+conjugation identity holds for $H(w,a(\tau))$ and its holomorphic
+quotient $h(w,\tau)$. The nonzero scalar derivative in~\eqref{eq:second-ift}
+is real, and uniqueness in the second implicit function theorem gives
+$w(\overline\tau)=\overline{w(\tau)}$. For small real $\tau$, all
+circuit parameters are therefore real. The membership identity and
+scaling take place over $\R$, giving $f_\tau\to p$ in $V_{16}(\R)$.
+
+Now fix $K=\R$ or $\C$. The monic depressed degree-$14$ polynomials
+with $p_{11}\ne0$ are dense in the full monic depressed slice: perturb
+the $x^{11}$ coefficient by a sequence tending to zero and avoiding its
+one prohibited value. Closedness of $E_4(K)$ therefore gives every
+monic depressed degree-$14$ polynomial.
+
+Input translation preserves the product budget, since $x+a$ is a free
+initial linear combination of $1,x$. It is a continuous linear map on
+$V_{16}(K)$, so it maps $E_4(K)$ into itself. For an arbitrary monic
+degree-$14$ polynomial $q$ with coefficient $q_{13}$ at $x^{13}$,
+\[
+ p(x)=q(x-q_{13}/14)
+\]
+is depressed, and $q(x)=p(x+q_{13}/14)$. Undoing this fixed translation
+gives every monic target. Scalar output multiplication gives every
+polynomial of degree exactly $14$. Any lower-degree polynomial is a
+limit of polynomials obtained by adding $\varepsilon x^{14}$. Thus
+\begin{equation}\label{eq:lower-conclusion}
+ V_{14}(K)\subseteq E_4(K)\qquad(K=\R,\C).
+\end{equation}
+Since $E_4(\C)\subseteq X_4$, this also proves $V_{14}(\C)\subseteq X_4$.
+
+\section{The universal upper bound}\label{sec:upper}
+
+This argument concerns every four-product complex circuit, not just
+the chart used above.
+
+\begin{lemma}\label{lem:upper}
+$X_4$ is irreducible and $\dim X_4\le16$.
+\end{lemma}
+
+\begin{proof}
+At gate $j$ of a universal circuit, multiply two arbitrary linear
+combinations of $(1,x,p_1,\ldots,p_{j-1})$ to create $p_j$. After
+gate $4$, take an arbitrary linear combination of all six available
+polynomials. The parameter space is affine of dimension
+$2(2+3+4+5)+6=34$, and its polynomial output image is
+$\mathcal P_4(\C)$. Shorter circuits are included by zero-product
+padding. Therefore $X_4$ is irreducible.
+
+The locus of successive degrees $2,4,8,16$ is nonempty and open,
+as repeated squaring shows. It is dense and has the same output closure:
+the preimage of a closed set containing its image contains the dense
+open set, hence the whole parameter space. Write $W_j$ for the available
+space after gate $j$, of dimension $j+2$ on this locus.
+
+First $W_1=V_2(\C)$. Subtract lower terms and normalize the quartic
+at gate $2$ to obtain
+\[
+ W_2=\Span(1,x,x^2,Q),\qquad Q=x^4+\alpha x^3.
+\]
+This family has dimension at most one. Its linear product span is
+\begin{equation}\label{eq:upper-product-space}
+ W_2W_2=V_6(\C)+\C Q^2,\qquad \dim(W_2W_2)=8.
+\end{equation}
+Products of $V_2$ span $V_4$; $xQ,x^2Q$ supply degrees $5,6$, and
+$Q^2$ supplies degree $8$. These span every pairwise product. The
+quotient $(W_2W_2)/W_2$ has dimension four. A third product outside
+$W_2$ gives a line in that quotient, and the enlarged space depends
+only on the line. Hence the $W_3$ family has dimension at most
+$1+\dim\mathbb P^3=4$. Requiring the line to arise from a single
+product can only reduce the bound.
+
+For fixed $n$-dimensional $W$ containing $1$, a pair $(u,v)\in W^2$
+with $uv\notin W$ determines $\Span(W,uv)$. Both factors are nonconstant.
+For $a,c\ne0$, the transformations
+\[
+ (u,v)\longmapsto(au+b,cv+d)
+\]
+give a four-dimensional family of distinct factor pairs with the same
+enlarged space: the new product is $acuv+adu+bcv+bd$. The
+fiber-dimension inequality bounds the image by $2n-4$. For varying
+$W$, apply the argument in its factor-pair vector bundle, retaining
+$W$ in the target incidence pair before forgetting it. The family
+dimension increases by at most $2n-4$. These transformations preserve
+the maximal-degree locus; no assumption about products of limiting
+spaces is used.
+
+At gate $4$, $n=5$, giving an increment of at most six. The $W_4$
+family has dimension at most $4+6=10$; an arbitrary output in
+six-dimensional $W_4$ adds at most six. Thus $\dim X_4\le16$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+If $V_{15}(\C)\subseteq X_4$, dimensions and irreducibility force
+$X_4=V_{15}(\C)$: a proper closed subset of an irreducible variety
+has smaller dimension. But four successive squarings compute
+$x^{16}\in X_4\setminus V_{15}(\C)$. This excludes degree-$15$
+coverage in both complex closures, and by nestedness excludes higher
+degrees.
+
+For the real upper bound, $E_4(\R)$ lies in the real points of $X_4$,
+since $X_4$ is Euclidean closed and contains $\mathcal P_4(\R)$.
+If it contained $V_{15}(\R)$, the complex Zariski-closed $X_4$ would
+contain its complex Zariski closure $V_{15}(\C)$, a contradiction.
+Indeed $V_{15}(\R)$ is Zariski dense in $V_{15}(\C)$: a complex
+polynomial vanishing on every real coefficient vector is zero, by
+the one-variable identity property applied successively in each
+coordinate. Together with~\eqref{eq:lower-conclusion}, these upper
+bounds prove all three assertions.
+\end{proof}
+
+\section*{Optional finite-algebra reproduction}
+
+The companion \href{verify_algebra.py}{\texttt{verify\_algebra.py}}
+uses exact Laurent-polynomial arithmetic from Python's standard library.
+It checks the full $17$-coefficient contact family, the $15$-variable
+Jacobian along it, the odd minor and cokernel, the eight even pivots,
+and the simple zero at $+\sqrt5$. Run \mbox{\texttt{python3 verify\_algebra.py}};
+it prints JSON and writes no files. Its SHA-256 is
+\hashline{c1017b3a96afcc34cc5e43166cc6ce85bcf79a3869bfefebacb4459b04202e9c}
+This is an optional check of the displayed finite algebra. It does
+not verify the analytic inverse-function, parity/division, density,
+or closure arguments; those are proved in the manuscript. No saved
+numerical candidate or large arithmetic certificate is needed. The
+singular contact is handled by transverse inversion and the divided
+residual, not by an inference from projected dominance.
+
+\begin{thebibliography}{9}
+
+\bibitem{JL}
+E.~Jarlebring and G.~Lorentzon,
+\emph{The Polynomial Set Associated with a Fixed Number of
+Matrix-Matrix Multiplications}, SIAM Journal on Applied Algebra and
+Geometry \textbf{10}(3), 549--581 (2026).
+\url{https://epubs.siam.org/doi/10.1137/25M1779036}.
+Section~2.2 supplies the coefficient-image closure definition.
+Section~5.1, equation~(5.2), states the complex four-product closure
+maximum $12$; equation~(5.5) separately concerns exact evaluation.
+These published passages were independently checked. The source
+check is bounded and is not a priority search.
+
+\bibitem{Webb}
+M.~Webb, \emph{The exact seven-product closure degree is forty-seven},
+17 September 2026. OpenProblemsInNLA repository, pinned commit
+\texttt{4a5350b08fd6138f78a973a3858337a11c58f166}.
+\url{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4a5350b08fd6138f78a973a3858337a11c58f166/references/webb-mf14-degree47-2026-09-17/proof.tex}.
+Git blob: \texttt{1c355f725b38095387e0414f02fa23311923691a}.
+Section~2 supplies the chart and rational third-product identity;
+Section~4 the contact/scaling framework; Section~5 the
+dimension/irreducibility argument. The source records substantial AI
+assistance and informal AI-agent review, not external human peer
+review or proof-kernel formalization.
+
+\end{thebibliography}
+\end{document}

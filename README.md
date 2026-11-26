@@ -1,19 +1,29 @@
-# Complex polynomial closure degrees for five and six products
+# Polynomial closure degrees for four, five and six products
 
-| Products | Closure degree | Full ambient coefficient space | Proof | Certificate input |
+| Products | Closure degree | Full ambient coefficient space | Proof | Reproduction material |
 | --- | --- | --- | --- | --- |
+| Four | $d_4=14$ | $V_{16}$: all 17 coefficients | [PDF](four-products/four_product_closure_degree14.pdf) | [Exact algebra checker](four-products/verify_algebra.py) |
 | Five | $d_5=23$ | $V_{32}$: all 33 coefficients | [PDF](five-products/five_product_closure_proof.pdf) | [Exact input](five-products/refined_seed.json) |
 | Six | $d_6=34$ | $V_{64}$: all 65 coefficients | [PDF](six_product_closure_proof.pdf) | [Exact input](refined_seed.json) |
 
-Both results concern complex Zariski and Euclidean closure in the full
-coefficient space. Both have internal AI-agent review, with no external human
-review or proof-kernel formalization claimed. Neither result asserts exact
-representation of every target, real-coefficient coverage, numerical stability,
-or a practical speedup.
+All three results concern complex Zariski and Euclidean closure in the full
+coefficient space. **The four-product result also proves real Euclidean
+closure coverage with real circuit coefficients.** The five- and six-product
+results make no real-coefficient coverage claim.
+
+The model starts with `1,x`, permits scalar linear combinations over the
+chosen field for free, and charges one unit for each product of two available
+polynomials. Every output coefficient is retained; truncation is not free.
+The proofs have internal AI-agent review, with no external human review or
+proof-kernel formalization claimed. None asserts exact representation of
+every target, numerical stability, or a practical speedup.
 
 The sections below describe the six-product certificate. The independent
 [five-product package](five-products/README.md) has its own proof, exact inputs,
 receipts, verifier, and [provenance](five-products/PROVENANCE.md).
+The [four-product package](four-products/README.md) supplies an analytic proof
+using a singular contact family, two implicit-function steps, and an optional
+exact algebra checker, with its own [provenance](four-products/PROVENANCE.md).
 
 [Read the proof](six_product_closure_proof.pdf) · [Reproduce the certificate](#reproduce-the-certificate) · [Sources and provenance](PROVENANCE.md)
 
@@ -75,8 +85,18 @@ repository directory:
     python3 five-products/verify.py
 
 Its [README](five-products/README.md) documents the corresponding 24 active
-variables, 33 retained coefficients, and separate frozen receipts. Neither
-verification command depends on the other package's certificate.
+variables, 33 retained coefficients, and separate frozen receipts.
+
+Run the optional four-product algebra check from the same directory:
+
+    python3 -I -B four-products/verify_algebra.py
+
+It prints JSON and writes no files. It checks the full 17-coefficient contact
+family, differential, transverse pivots and residual derivative. The analytic
+implicit-function, division, real-parameter, density and upper-bound arguments
+are in the [manuscript](four-products/four_product_closure_degree14.pdf);
+they are not certified by this finite computation. Each package can be checked
+independently of the other two.
 
 ## Files
 

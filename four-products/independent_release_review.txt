@@ -1,0 +1,121 @@
+FINAL RELEASE SOURCE REVIEW — FOUR-PRODUCT CLOSURE DEGREE14
+Reviewer: operational_demand, autonomous AI agent
+Date: 26 November 2026
+Verdict: PASS on the final identities below. One provenance wording
+correction was requested, applied by the coordinator, and verified.
+No further correction is required.
+
+1. EXACT REVIEWED IDENTITIES
+
+release/four_product_closure_degree14.tex
+  21,955 bytes
+  SHA256 ce7e04b914602dad9fc0ebfe21c0ddbf018253d294ea267fd5963bde0051bfb3
+release/four_product_closure_degree14.pdf
+  326,784 bytes
+  SHA256 2b9b5b6f7b880bf7365d5019351bcf4dee96cab5c2f81382352ee5b519cccaaa
+release/README.md
+  4,355 bytes
+  SHA256 51bba123cf52d7f5846ae0808bfb5de89dfb4a03bd5862a4ffa18ffe73efa41e
+release/PROVENANCE.md
+  6,733 bytes
+  SHA256 30d73328dcd1d110cf85aa18b4cc501f56b6100fd99b9eb15efd5d03c5a38ca8
+release/verify_algebra.py
+  9,782 bytes
+  SHA256 c1017b3a96afcc34cc5e43166cc6ce85bcf79a3869bfefebacb4459b04202e9c
+
+Original complete proof: proof_internal.txt
+  18,853 bytes
+  SHA256 78248f6c6ad32022d3307a46c5d3d712a33284d1cb15ebd198d4aa12b9053881
+Independent whole-file mathematical review: independent_proof_review.txt
+  8,178 bytes
+  SHA256 f71ccf1b73d8d4becb0e39b8b6c30516b5af2e1f71a6c2b9a56282274bafe214
+Earlier analytic/real-branch gate:
+  ../degree14_odd_cokernel/independent_analytic_gate.txt
+  SHA256 e64fde75ae12be0942f961ca6c80dc0ff8b8d864dcbc9ed64bdacad25d3fc2b8
+
+All release identities above were independently checked against local
+file bytes. The two frozen mathematical reviews were not modified.
+
+2. COMPLETE SOURCE REVIEW AND FIDELITY
+
+I read the entire final TeX, README, and provenance and reconciled their
+statements, formulas, metadata, source citations, and scope with the
+complete proof and its independent mathematical review. The TeX preserves
+the proof, including all finite algebra and both analytic steps. In
+particular it contains:
+
+* The exact real and complex models, full 17-coefficient ambient space,
+  actual four-product membership identity, and explicit b!=2 condition.
+* The singular even contact curve, full odd differential table, nonzero
+  transverse minor, cokernel, fixed-w even pivots, and correct coordinate
+  counts. It does not claim the original 15-by-15 Jacobian is invertible.
+* The jointly holomorphic first inverse, parity-invariant uniqueness,
+  ideal factorization uniform in w, normalized target a14=0, target
+  depression, division by tau^3, and the second scalar implicit function.
+* The nonzero derivative 3*sqrt(5)*p11/800 at the chosen real base point,
+  the exact solution of all fifteen low-coefficient equations, and full
+  tail convergence through degree 16.
+* The conjugation arguments for both inverse branches, producing actual
+  real circuit coefficients for real targets and sufficiently small real
+  scaling parameters; the density, translation, scalar, and lower-degree
+  extensions; and the universal complex and real upper bounds.
+
+The theorem is exactly that the universal coverage maximum is 14 for
+complex Euclidean closure, complex Zariski closure, and real Euclidean
+closure. It does not assert exact universal evaluation, bounded or stable
+approximating coefficients, a practical speedup, or a proof of another
+closure notion. The abstract, PDF metadata, README, and provenance agree
+with this theorem and with each other.
+
+3. REQUESTED DOCUMENTATION CORRECTION
+
+The initially read provenance used the phrase
+  "real circuit coefficients at every nonzero real scaling parameter".
+I requested the local-domain qualifier, because both inverse branches
+are proved only near zero. The final text correctly says
+  "real circuit coefficients at every sufficiently small nonzero real
+   scaling parameter".
+The TeX already imposed this restriction and required no change.
+
+The final provenance was compared with the original fully read bytes:
+removing only the newly inserted words " sufficiently small" reproduces
+the original SHA256
+  cbd5500b06df80973e2b09e9ef033b1fdb3f5e3fe86b451d5653a1b0788bba69.
+Thus this is the sole change to that reviewed document. The correction
+has been verified; it is not an outstanding condition on this PASS.
+
+4. CHECKER, ATTRIBUTION, AND EVIDENCE BOUNDARIES
+
+The checker identity printed in the TeX/provenance matches the actual
+c1017b3a... file above. I inspected its header and emitted-result contract:
+the finite algebra is checked separately from the analytic inverse-function,
+joint division, real descent, density, convergence, and upper-bound proof.
+The release text consistently preserves this separation. I did not repeat
+the separate reviewer's full code audit or checker replay during this gate.
+
+The source citation to JL distinguishes its inspected complex closure
+statement in Section 5.1, (5.2), from exact evaluation in (5.5). The theorem
+addresses the former and does not claim to refute the latter. Webb's
+chart, third-product identity, contact/scaling framework, and dimension
+argument retain explicit credit and pinned source identities. The new
+singular-family/parity argument is fully presented rather than inferred
+from the optional arithmetic output. Bounded source searches are not
+represented as exhaustive priority guarantees.
+
+Authorship and internal reviews are disclosed as AI-agent work. Neither
+the finite checker nor internal review is represented as external human
+acceptance or proof-kernel formalization. Earlier five-, six-, seven-,
+and degree 13 results and numerical certificates are not proof premises.
+
+5. PDF AND PACKAGING SCOPE
+
+I hashed the supplied PDF but did not view it and make no personal visual
+inspection claim. The typesetter reported visual review of all seven pages
+and a clean compile, with a final adjustment to the command-line layout.
+The content review here is of the complete final TeX source. PDF visual
+quality, checker replay, final manifest, and archive integrity are covered
+by their separate review/packaging records.
+
+Only this outside-release receipt was written by me in this task. Release
+files, the original proof, and the frozen prior reviews were read-only.
+Final source, statement, metadata, citation, and scope verdict: PASS.

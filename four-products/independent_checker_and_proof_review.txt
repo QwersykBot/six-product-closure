@@ -1,0 +1,224 @@
+INDEPENDENT REVIEW AND FRESH REPLAY: FOUR-PRODUCT DEGREE FOURTEEN
+2026-11-26 — opportunity_scout
+
+VERDICT: PASS for the exact finite algebra and for the complete mathematical
+argument in the manuscript identified below. The supported conclusion is
+d4=14 for complex Euclidean closure, complex Zariski closure, and real
+Euclidean closure in the full degree-at-most-16 coefficient space. This
+is not exact representation of every polynomial, a stable numerical
+evaluation algorithm, or a claim of external acceptance or priority.
+
+INPUTS READ IN FULL
+
+verify_algebra.py — 9,782 bytes
+SHA256 c1017b3a96afcc34cc5e43166cc6ce85bcf79a3869bfefebacb4459b04202e9c
+
+algebraic_verification_receipt.json — 1,245 bytes
+SHA256 fbaa9760ba0be30013904f31e7b82c3274d35cdf81fc0714f6145cabd63db8b9
+
+proof_internal.txt — 18,853 bytes
+SHA256 78248f6c6ad32022d3307a46c5d3d712a33284d1cb15ebd198d4aa12b9053881
+
+1. ACTUAL REPLAY AND ITS LIMITS
+
+I ran the unchanged checker exactly once at
+2026-11-26T19:31:17.953708+00:00, using Python 3.12.14 with -I -B, an
+absolute script path, and a newly created empty TemporaryDirectory as
+the working directory. It exited zero, emitted no stderr, and left that
+directory empty. The directory was then removed. Elapsed wall time was
+approximately 0.045 seconds.
+
+All parsed receipt fields matched the frozen receipt, and the complete
+1,245 stdout bytes were byte-identical. Checker and receipt hashes were
+unchanged before and after execution. I did not edit either file.
+
+The reproduced canonical digests are:
+  full 17-coefficient output:
+    d367ae69fac4170d83c193b57ed893da7e90ca623c03028410e5d28af4d575ca
+  original 15-by-15 contact Jacobian:
+    0bc5c2deccb44e17c4ffe589a5443c7706c7b701f282725d45fe973151786a1d
+  seven-coordinate odd cokernel:
+    c9b4a15048d60bbd39af3b1acafcb5c5f1fb168d47d3985f8d722c473ff5d195
+
+This was a fresh execution of the submitted checker, not an independently
+implemented symbolic engine. My independent work was source inspection,
+hand reconstruction of its derivatives and coordinate changes, and review
+of the full mathematical proof. A passing finite-algebra receipt alone
+does not establish the analytic, density, or upper-bound arguments.
+
+2. EXACT ARITHMETIC AND COMPLETE OUTPUT
+
+The class L implements finite Laurent polynomials in w over the rational
+numbers, using Fraction throughout. Addition and multiplication collect
+equal integer exponents and delete exact zero coefficients. Negative
+powers are accepted only for nonzero monomials, whose inverses remain in
+this ring. This suffices for every inverse actually taken: constants and
+nonzero constant multiples of w or w^2. No floating arithmetic, approximate
+equality, specialization before identity checking, or unproved field
+assumption enters the Laurent calculations.
+
+The polynomial-list operations retain all degrees produced by multiplication.
+The contact output has length 17 and is compared with the entire vector
+for x^14+x^16, for every w!=0. Repeated references to the ZERO object are
+safe: operations return new L objects and never mutate existing coefficient
+dictionaries. The elimination similarly replaces entries without changing
+the original derivative polynomials used in the canonical digest.
+
+The evaluation at sqrt(5) uses exponent division by two. For negative
+exponents Python's quotient/remainder rule still gives
+w^e = 5^floor(e/2) * w^(e mod 2), correctly in Q(sqrt(5)). The resulting
+pair of rational coefficients is exact. The nonzero test is valid because
+1 and sqrt(5) are linearly independent over Q.
+
+All verification conditions use explicit exceptions through require;
+Python optimization does not remove them. Imports are standard-library
+only. The checker reads its own source for the receipt hash, prints JSON,
+and contains no file-writing or network operation.
+
+3. MODEL, DERIVATIVES, AND TRANSVERSE COORDINATES
+
+The original free-parameter order is
+  alpha,b,c,eta,u1,u2,u4,v1,v2,v4,e0,e1,e2,e3,e4,
+with e5=1 fixed. The 15 rows are precisely the contact outputs F0,...,F14;
+this Jacobian is not advertised as a derivative of all 17 output rows.
+Both higher output coefficients are handled separately in the proof.
+
+I independently reconstructed the adjoints. For
+Phi=A*B+e4*R+e3*Q+e2*x^2+e1*x+e0,
+the adjoint of R is A+B+e4 and the direct adjoint of Q is u4*B+v4*A+e3.
+At the even contact, dR/dQ=2Q+x^2/2 and dQ/dalpha=x^3. These give the
+implemented alpha derivative; b,c,eta derivatives are the R-adjoint
+times x^2*Q, x*Q, x^3. The six factor-coefficient derivatives and five
+output derivatives also match the unrestricted chart. Odd parameters
+are evaluated at zero, but their derivatives are retained.
+
+The resulting odd matrix has rows (1,3,5,7,9,11,13) and columns
+(alpha,c,eta,u1,v1,e1). The checker verifies each entry against the
+displayed manuscript matrix, verifies lambda*M=0 as a Laurent identity,
+and computes its six-by-six minor omitting degree 3 by exact Laplace
+expansion. Its value is -35*w/32, so its rank is six for w!=0.
+
+The even-coordinate change is invertible:
+  S2=u2+v2, S4=u4+v4, p=u2, w=4*(u4-v4).
+At fixed w, its derivative columns are
+  d/dS4=(d/du4+d/dv4)/2,
+  d/dS2=d/dv2,
+  d/dp=d/du2-d/dv2.
+These are exactly the code's columns. With even rows ordered
+(0,2,4,8,14,12,10,6), exact elimination checks all eight pivots
+  1,1,1,1,2,1,1,-w/4,
+and checks their actual Laurent inverses. Both off-parity derivative
+blocks vanish. The selected 14-by-14 transverse matrix is therefore
+invertible. The original 15-by-15 contact differential has rank 14,
+not 15; the proof explicitly treats this singularity.
+
+The cokernel entry at degree 3 is 1280*w^2, while its entry at degree 11
+is -(w^2-5)*(w^2+7). Applying the cokernel to the solved differential
+correctly gives H_a11 = -lambda11/lambda3. Hence
+  K(w)=(w^2-5)*(w^2+7)/(1280*w^2),
+  K(sqrt(5))=0, K'(sqrt(5))=3*sqrt(5)/800!=0.
+The code verifies these identities and the vanishing degree-13 cokernel
+entry. It does not substitute a projected-rank result for full coverage.
+
+4. ACTUAL FOUR-PRODUCT MEMBERSHIP
+
+The chart's apparent x^3 terms are not treated as freely available.
+I checked the rational third-product identity explicitly: with g=b-1,
+sigma=(eta-c+alpha*g)/(b-2), rho=c-sigma, its coefficients are
+rho+sigma=c, g+1=b, and rho+g*sigma-g*alpha=eta. Subtracting g*Q and
+rho*sigma*x^2 uses only available polynomials. Thus b!=2 gives a genuine
+third gate, followed by A*B as the fourth. This identity works over both
+R and C. The analytic branches stay near b=1/2, away from its denominator.
+
+The contact curve and all chart parameters are real for real nonzero w.
+There is no hidden complex factorization requirement in the real claim.
+
+5. THE TWO ANALYTIC STEPS AND FULL TAIL
+
+The first inverse-function theorem is applied to the augmented map
+theta -> (w,F_I(theta)), I={0,...,14}\{3}. Transverse invertibility is
+exactly what it needs. Its unique local inverse Theta(w,a_I) is jointly
+holomorphic. Uniqueness together with the explicit curve establishes
+Theta(w,0)=theta0(w), uniformly for w near sqrt(5).
+
+The parameter and target sign involutions are exact symmetries of the
+chart. On invariant small neighborhoods, uniqueness forces the inverse
+branch to respect them. Thus H(w,a)=F3(Theta(w,a_I))-a3 is odd when all
+odd target signs are reversed. It vanishes whenever those odd targets
+vanish, for arbitrary nearby even targets and w. The analytic ideal
+factorization H=sum_(j odd) a_j H_j is therefore joint in all variables;
+the manuscript's derivative-integration justification is sufficient.
+
+For monic depressed degree-14 p with p11!=0, a13=0 and every remaining
+odd target p_j*tau^(14-j) is divisible by tau^3. The factorization gives
+a jointly holomorphic quotient h=H/tau^3, including at tau=0. Its value
+there is p11*K(w): the only order-three odd target is a11, and all even
+targets tend to zero. Consequently the derivative in w at the base is
+p11*3*sqrt(5)/800, which is nonzero. The second, scalar implicit-function
+theorem correctly solves the omitted equation by varying w(tau).
+
+No assertion that a singular map is locally surjective is needed. The
+argument instead solves the specific weighted target curves required
+for the closure proof. All parameters converge to a finite contact point.
+
+The rescaled output tau^(-14)*Phi(theta(tau))(tau*x) matches all desired
+coefficients through degree 14. Its only remaining coefficients are
+4*alpha(tau)*tau at degree 15 and tau^2 at degree 16. Both tend to zero;
+there are no higher coefficients. The argument therefore proves a limit
+in the full V16 coefficient space, without discarding an output tail.
+
+6. REAL DESCENT, DENSITY, AND THE UNIVERSAL UPPER BOUND
+
+The positive real base point sqrt(5) and real chart coefficients make
+both locally unique inverse branches compatible with conjugation. For
+real p and sufficiently small real tau their parameters are real. The
+analytic division respects conjugation as well, by equality away from
+tau=0 and analytic continuation to it. Thus the real lower bound is
+proved, rather than inferred from complex density.
+
+Within the monic depressed slice, p11!=0 is Euclidean dense over either
+field. Closedness removes that generic condition. Input translation
+undoes depression without adding a product; output scaling treats any
+nonzero leading coefficient, including negative real ones. Adding a
+vanishing x^14 coefficient then handles all lower degrees.
+
+I checked the universal upper bound independently of the chosen chart.
+The universal 34-parameter four-gate output map has irreducible closure.
+The maximal-degree open locus is nonempty and dense, and has the same
+image closure. Its available-space families obey:
+  W1=V2;
+  W2 has one parameter and W2*W2=V6+C*Q^2 of dimension eight;
+  W3 depends on a line in a four-dimensional quotient, hence at most
+    1+3=4 parameters;
+  for fixed W3 of dimension five, independent affine transformations
+    of its two nonconstant factors give four-dimensional fibers, so
+    the W4 increment is at most 2*5-4=6;
+  a vector in six-dimensional W4 adds at most six parameters.
+The incidence-bundle formulation justifies the same bound while W3 varies.
+Thus dim X4<=16. Containment of the 16-dimensional V15 would force equality
+with irreducible X4, contradicted by the actual four-product output x^16.
+The real upper bound follows because V15(R) is complex Zariski dense in
+V15(C), while every real Euclidean limit belongs to X4.
+
+7. SOURCE AND CLAIM BOUNDARIES
+
+The manuscript credits Webb's pinned seven-product proof for the chart,
+rational membership identity, contact/scaling framework, and universal
+dimension method. Its new substantive step is the parity-divided residual
+and second implicit-function theorem along the singular contact curve.
+
+The previously completed primary check of JL Section 2.2 and published
+Section 5.1 equation (5.2) applies to this same full complex closure model.
+The conclusion corrects that stated closure maximum; it does not refute
+the separate exact-evaluation assertion (5.5). I did not perform a new
+priority search for this review.
+
+Primary locators retained by the manuscript:
+  https://epubs.siam.org/doi/10.1137/25M1779036
+  https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4a5350b08fd6138f78a973a3858337a11c58f166/references/webb-mf14-degree47-2026-09-17/proof.tex
+
+No checker run or finite receipt proves the analytic arguments by itself.
+Those arguments received the separate full-file reasoning review above.
+No formal kernel check or external human peer review was performed here.
+This review records only the exact source and manuscript hashes stated
+at its beginning; any later substantive revision needs a delta review.

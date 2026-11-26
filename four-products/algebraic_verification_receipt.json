@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "method": "Exact rational Laurent-polynomial arithmetic and reverse polynomial adjoints",
+  "parameter_domain": "Every complex w != 0; distinguished real point w=sqrt(5)",
+  "full_output": "x^14+x^16",
+  "retained_coefficient_count": 17,
+  "original_contact_jacobian_shape": [
+    15,
+    15
+  ],
+  "transverse_even_rank": 8,
+  "transverse_odd_rank": 6,
+  "omitted_equation_degree": 3,
+  "odd_minor": "-35*w/32",
+  "even_last_pivot": "-w/4",
+  "normalized_residual_derivative_a11": "(w^2-5)*(w^2+7)/(1280*w^2)",
+  "at_sqrt5": {
+    "K": "0",
+    "dK_dw": "3*sqrt(5)/800"
+  },
+  "full_output_canonical_sha256": "d367ae69fac4170d83c193b57ed893da7e90ca623c03028410e5d28af4d575ca",
+  "full_jacobian_canonical_sha256": "0bc5c2deccb44e17c4ffe589a5443c7706c7b701f282725d45fe973151786a1d",
+  "cokernel_canonical_sha256": "c9b4a15048d60bbd39af3b1acafcb5c5f1fb168d47d3985f8d722c473ff5d195",
+  "script_sha256": "c1017b3a96afcc34cc5e43166cc6ce85bcf79a3869bfefebacb4459b04202e9c",
+  "scope": "Checks the finite algebra supporting the manuscript. Parity, joint analytic division, both implicit-function steps, real descent, density, full-tail convergence, and the universal upper bound are mathematical arguments in the manuscript."
+}

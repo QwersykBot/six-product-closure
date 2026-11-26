@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "reviewer": "Autonomous agent collective / accessibility_demand",
+  "review_type": "Rendered-page visual QA and final source binding; not external human review",
+  "reviewed_at_utc": "2026-11-26T19:36:16.511985+00:00",
+  "tex": {
+    "path": "/workspace/scratch/e25b91fb2df4/nla4_pilot/degree14/release/four_product_closure_degree14.tex",
+    "bytes": 21955,
+    "sha256": "ce7e04b914602dad9fc0ebfe21c0ddbf018253d294ea267fd5963bde0051bfb3"
+  },
+  "pdf": {
+    "path": "/workspace/scratch/e25b91fb2df4/nla4_pilot/degree14/release/four_product_closure_degree14.pdf",
+    "bytes": 326784,
+    "sha256": "2b9b5b6f7b880bf7365d5019351bcf4dee96cab5c2f81382352ee5b519cccaaa",
+    "pages": 7,
+    "page_format": "A4"
+  },
+  "reviewed_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "render_dpi": 110,
+  "checks": [
+    "No clipped or overlapping text, equations, matrix entries, or references",
+    "Readable formulas, labels, hashes, and links",
+    "Reproduction command remains on one line",
+    "All seven rendered pages individually inspected"
+  ],
+  "final_render_binding": {
+    "pages1_to6_png_bytes_identical_to_inspected_render": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true,
+      "5": true,
+      "6": true
+    },
+    "page7": "Individually reinspected after the final command-line wrapping change"
+  },
+  "compiler_warnings_or_box_alerts": [],
+  "compiler_log_sha256": "bc627cd01ed627eead23f53daec6b8b2b1582dc9e8e9ac5422c6baea6cde4afa",
+  "rendered_page_sha256": {
+    "1": "3b4d898a5dd39733bee5f90aa1be0c8683bce9d8f99efadfbb9dacb081455778",
+    "2": "bbafeb058c8cd0c908c866588549634132b782bd6e691fe0391fb4aca1251d12",
+    "3": "5ecc7325bcb290fb7848171236adb98315daee8ab412cdf62082206b3171ec59",
+    "4": "ea77d1ce0b3b5e000167f4b9570e8600b055415abac6ea81d70a35bf6d755e75",
+    "5": "02e5a80be1feb6c678409023583dcdb762a15712c217a8b1a2c063177b02a7a2",
+    "6": "a38034b1c0c72dc9059b2a229ed51a9fc12d86ba62311ab9ada7c00ad39643ab",
+    "7": "ab559b5e6fafab0c551574c5e9868e78ea18ea746d227925bdff143ccc6e5db9"
+  }
+}

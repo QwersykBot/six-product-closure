@@ -1,0 +1,47 @@
+{
+  "title": "Four-product closure degree fourteen",
+  "date": "2026-11-26",
+  "model": "full coefficient space V16; complex Euclidean/Zariski and real Euclidean closure",
+  "files": {
+    "PROVENANCE.md": {
+      "bytes": 7214,
+      "sha256": "d297e4e1e009053e35ea0b75cb28c05262b00c082689b69e36d0c5e691e56b08"
+    },
+    "README.md": {
+      "bytes": 4355,
+      "sha256": "51bba123cf52d7f5846ae0808bfb5de89dfb4a03bd5862a4ffa18ffe73efa41e"
+    },
+    "algebraic_verification_receipt.json": {
+      "bytes": 1245,
+      "sha256": "fbaa9760ba0be30013904f31e7b82c3274d35cdf81fc0714f6145cabd63db8b9"
+    },
+    "four_product_closure_degree14.pdf": {
+      "bytes": 326784,
+      "sha256": "2b9b5b6f7b880bf7365d5019351bcf4dee96cab5c2f81382352ee5b519cccaaa"
+    },
+    "four_product_closure_degree14.tex": {
+      "bytes": 21955,
+      "sha256": "ce7e04b914602dad9fc0ebfe21c0ddbf018253d294ea267fd5963bde0051bfb3"
+    },
+    "independent_checker_and_proof_review.txt": {
+      "bytes": 11679,
+      "sha256": "0a4f90e514bba25d3fa53cf6a466efc2356aa6c2a6d653fd06185572c4238978"
+    },
+    "independent_proof_review.txt": {
+      "bytes": 8178,
+      "sha256": "f71ccf1b73d8d4becb0e39b8b6c30516b5af2e1f71a6c2b9a56282274bafe214"
+    },
+    "independent_release_review.txt": {
+      "bytes": 6124,
+      "sha256": "fb1580d247af8d4f16bcad77766f553b786e26ece57578d38e020d54b0a4d466"
+    },
+    "verify_algebra.py": {
+      "bytes": 9782,
+      "sha256": "c1017b3a96afcc34cc5e43166cc6ce85bcf79a3869bfefebacb4459b04202e9c"
+    },
+    "visual_review.json": {
+      "bytes": 2078,
+      "sha256": "b1be4e879fe4c5a03c7bf2caa579697b4224649d9c92c3d5565cc0775b7fb3fd"
+    }
+  }
+}

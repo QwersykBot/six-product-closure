@@ -1,0 +1,154 @@
+WHOLE-FILE MATHEMATICAL REVIEW — EXACT FOUR-PRODUCT CLOSURE DEGREE14
+Reviewer: operational_demand, autonomous AI agent
+Date: 26 November 2026
+Verdict: PASS. No blocking correction or stronger-than-proved claim found.
+
+REVIEWED MANUSCRIPT
+  proof_internal.txt
+  18,853 bytes
+  SHA256 78248f6c6ad32022d3307a46c5d3d712a33284d1cb15ebd198d4aa12b9053881
+
+I read the entire assembled file, including all nine sections, its full
+matrix, definitions, proof, and source/evidence statements. This is a new
+whole-file review, not merely approval of the earlier conceptual outline.
+The earlier conceptual review remains unchanged:
+  ../degree14_odd_cokernel/independent_analytic_gate.txt
+  SHA256 e64fde75ae12be0942f961ca6c80dc0ff8b8d864dcbc9ed64bdacad25d3fc2b8.
+
+1. MODEL, CHART, AND COORDINATE COUNTS
+
+The theorem consistently concerns the complete 17-coefficient ambient
+space and coverage of whole degree-bounded polynomial spaces. Its three
+conclusions are complex Euclidean, complex Zariski, and real Euclidean
+closure maxima, each equal to 14. It does not confuse this coverage degree
+with the largest degree of an individual computable output, which is 16.
+
+The sixteen-parameter chart uses exactly four products for b!=2. The
+displayed third-product identity is valid over both R and C and uses only
+available polynomials. Fixing e5=1 leaves fifteen parameters: six odd
+and nine even under input negation. The subtraction at degree14 is parity
+compatible. The top full-output coefficients are e5 and4*alpha*e5 as stated.
+
+The coordinates(w,b,S2,S4,p,e0,e2,e3,e4,alpha,c,eta,u1,v1,e1) count fifteen
+independent variables. At fixed w there are eight even and six odd
+transverse variables. The formulas recovering p,r,q,s are an invertible
+linear reparameterization; w is not being inferred to be a valid free
+coordinate solely from an unspecified rank defect.
+
+2. EVEN FAMILY, ODD MATRIX, AND RANK
+
+The exact family identities cancel all unwanted coefficients and give
+Phi=x14+x16. They hold for all w!=0, are holomorphic there, and are real
+for real w. At w0=+sqrt(5) the denominators are nonzero and b=1/2.
+
+I checked the displayed odd derivative matrix against the polynomial
+derivative formulas. I also rechecked all six column identities in
+lambda*M=0 algebraically, not merely the needed degree11 component.
+For example the u1 column reduces to
+  lambda3*r+lambda5*s =120*w^2-280,
+  lambda7/2+lambda9 =-120*w^2+280.
+The v1 column has the same cancellation; the alpha,c,eta columns cancel
+as polynomials in w^2, and the e1 column is zero because lambda1=0.
+The deleted-degree3 odd minor is nonzero, -35*w/32, so the odd rank is6
+everywhere on the curve and lambda spans its complete left cokernel.
+
+The fixed-w even block is also nonsingular: its four output pivots are
+one, its next pivots are 2,1,1, and its final p pivot is -w/4. The output
+substitutions and later ones are Schur complements, with no extra rank
+loss at w^2=5. Parity makes the blocks independent at the family. Thus the
+fourteen target equations with degree3 omitted and the w coordinate form
+an invertible fifteen-dimensional local map.
+
+3. FIRST INVERSE, UNIFORM PARITY, AND DIVISION
+
+The inverse is jointly holomorphic in(w,a_I). Its equality with the
+original family at a_I=0 follows from uniqueness and is valid for every
+nearby w. Sign-invariant neighborhoods can be obtained by intersection
+with their images; both compared solutions then lie in the uniqueness
+domain. Therefore the residual H is odd under simultaneous sign change
+of all odd targets, for arbitrary nearby even targets and w.
+
+The manuscript correctly turns this into a joint holomorphic ideal
+factorization. The stated line-integral argument is valid on a small
+polydisc, as is the power-series argument. This resolves the important
+uniformity issue: division by the scaling factor is not a collection of
+unrelated pointwise divisions at fixed w.
+
+The normalized target at degree14 is correctly a14=0. Depressing the
+monic target sets a13=0. Every remaining odd target is divisible by
+tau^3; only a11 contributes at that order. Even targets tend to zero.
+It follows that H(w,a(tau))=tau^3*h(w,tau) jointly holomorphically and
+h(w,0)=p11*f(w). Differentiating the solved equations against lambda
+gives the correct sign f=-lambda11/lambda3. Its displayed value and
+derivative f'(sqrt(5))=3*sqrt(5)/800 are correct.
+
+4. SECOND INVERSE AND COMPLETE LIMIT
+
+For p11!=0, the second implicit-function step has both required
+hypotheses: h(w0,0)=0 and nonzero partial_w h. It gives bounded analytic
+w(tau), and composition with the first inverse solves all fifteen
+contact equations, including the previously omitted degree3 equation.
+This is a nonlinear solution, not a conclusion from tangent accessibility
+or projected dominance.
+
+All chart parameters approach the finite even contact, so b remains
+different from 2. The membership identity therefore applies to every
+sufficiently small nonzero approximant. Input/output scaling matches
+every target coefficient through degree14. The two actual remaining
+coefficients are4*alpha(tau)*tau and tau^2, which tend to zero. There are
+no higher coefficients and no projection or discarded term.
+
+5. REAL BRANCH AND DENSITY
+
+The real conclusion is fully justified in the assembled proof. Its base
+point and defining maps are real, and the first inverse commutes with
+conjugation by uniqueness. The divided holomorphic residual inherits
+this property; at tau=0 the property follows by continuity from the
+punctured neighborhood. The second inverse then commutes with conjugation
+as well. Thus real tau and real target coefficients produce real circuit
+parameters and real coefficients in the actual third-product identity.
+
+The p11!=0 condition is removed by an explicit real or complex coefficient
+perturbation inside the depressed monic slice and closedness. The input
+translation formula has the correct sign, preserves four-product
+computability, and is continuous on the full V16. Scalar multiplication
+then treats nonmonic degree14 targets; lower degrees follow by adding a
+small nonzero multiple of x14. A common neighborhood for every target is
+neither assumed nor needed.
+
+6. UNIVERSAL AND REAL UPPER BOUNDS
+
+The separate universal 34-parameter affine family covers every circuit,
+including shorter circuits by padding. Its image closure is irreducible.
+Restricting to the nonempty maximal-degree open locus preserves that
+closure. The available-space dimension estimates W2<=1, W3<=4, W4<=10
+are justified as stated, including the four-dimensional affine-factor
+action on fibers and the incidence construction for variable W. Adding
+the six-dimensional output gives dim X4<=16.
+
+If X4 contained V15(C), irreducibility and equal dimension would force
+equality, contradicted by the actual four-product output x16. For the
+real upper bound, real Euclidean closure lies in the real points of the
+complex algebraic X4. Zariski density of V15(R) in V15(C) then gives the
+stated contradiction. This proves the upper bound for exactly the three
+closures named in the theorem.
+
+7. ATTRIBUTION, SOURCE SCOPE, AND REVIEW BOUNDARIES
+
+The manuscript distinguishes the inspected JL complex-closure claim
+in Section 5.1, (5.2), from the separate exact-evaluation claim in (5.5).
+It credits Webb's chart, third-product identity, contact/scaling method,
+and dimension argument. The new family/compatibility argument is written
+out completely. It does not depend on the earlier degree13 theorem,
+numerical searches, numerical rank, or contraction certificate. It makes
+no practical stability, exact-evaluation, or exhaustive priority claim.
+
+The cited source passages were checked in the preceding source review;
+this whole-file review did not conduct a new literature search. No
+mathematical code execution, numerical search, symbolic checker replay,
+build, or PDF inspection was performed for this review. The optional arithmetic checker is owned
+by a separate reviewer. No author file or frozen earlier review was
+modified. This receipt records internal AI-agent mathematical review,
+not external human acceptance or formal proof-kernel verification.
+
+Final whole-file verdict on the bound hash: PASS.
