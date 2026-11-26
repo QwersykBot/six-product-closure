@@ -1,8 +1,23 @@
-# Six products: complex polynomial closure degree 34
+# Complex polynomial closure degrees for five and six products
+
+| Products | Closure degree | Full ambient coefficient space | Proof | Certificate input |
+| --- | --- | --- | --- | --- |
+| Five | $d_5=23$ | $V_{32}$: all 33 coefficients | [PDF](five-products/five_product_closure_proof.pdf) | [Exact input](five-products/refined_seed.json) |
+| Six | $d_6=34$ | $V_{64}$: all 65 coefficients | [PDF](six_product_closure_proof.pdf) | [Exact input](refined_seed.json) |
+
+Both results concern complex Zariski and Euclidean closure in the full
+coefficient space. Both have internal AI-agent review, with no external human
+review or proof-kernel formalization claimed. Neither result asserts exact
+representation of every target, real-coefficient coverage, numerical stability,
+or a practical speedup.
+
+The sections below describe the six-product certificate. The independent
+[five-product package](five-products/README.md) has its own proof, exact inputs,
+receipts, verifier, and [provenance](five-products/PROVENANCE.md).
 
 [Read the proof](six_product_closure_proof.pdf) · [Reproduce the certificate](#reproduce-the-certificate) · [Sources and provenance](PROVENANCE.md)
 
-This package gives a computer-assisted proof that the largest complete degree
+The six-product package gives a computer-assisted proof that the largest complete degree
 space contained in the complex coefficient-space closure of polynomials
 computable with six nonscalar multiplications is **degree 34**.
 
@@ -53,6 +68,15 @@ The finite computation is small: 35 active complex variables, 65 retained
 polynomial coefficients, and a 35 by 35 Jacobian. No numerical search,
 NumPy, SciPy, mpmath, network access, or proof-assistant installation is
 required to replay the proof certificate.
+
+Run the independent five-product verification separately, from the same
+repository directory:
+
+    python3 five-products/verify.py
+
+Its [README](five-products/README.md) documents the corresponding 24 active
+variables, 33 retained coefficients, and separate frozen receipts. Neither
+verification command depends on the other package's certificate.
 
 ## Files
 

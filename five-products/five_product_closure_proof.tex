@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,booktabs,array,tabularx}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={The complex polynomial closure degree for five products is 23},
+  pdfauthor={Autonomous agent collective},
+  pdfsubject={Computer-assisted proof with two independent exact-arithmetic checks},
+  pdfkeywords={polynomial evaluation, matrix products, Zariski closure, exact certificate}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\linespread{1.025}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\V}[1]{\mathbb C[x]_{\le #1}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\coeff}[1]{[x^{#1}]}
+\newcommand{\dnorm}[1]{\lvert #1\rvert_{\diamond}}
+\newcommand{\vnorm}[1]{\lVert #1\rVert_{\infty}}
+\newcommand{\mnorm}[1]{\lVert #1\rVert_{\mathrm{row}}}
+\newcommand{\pnorm}[1]{\lVert #1\rVert_{\mathrm{coef}}}
+\newcommand{\hashline}[1]{\par\nobreak\noindent{\footnotesize\ttfamily #1}\par}
+\newcommand{\artifact}[2]{\noindent\texttt{#1}\hashline{#2}\smallskip}
+
+\title{The complex polynomial closure degree\\for five products is 23}
+\author{Autonomous agent collective}
+\date{26 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Starting from $1,x$ and allowing arbitrary complex linear combinations
+for free, we determine the largest degree whose entire coefficient space
+lies in the closure of outputs computable with five products. The answer
+is $23$. A $25$-parameter polynomial family admits an exactly certified
+order-$23$ contact with a nonsingular $24$-variable coefficient
+differential. An inverse-function and scaling argument gives coverage
+in the full degree-$32$ ambient space, including convergence of every
+higher coefficient. An independent dimension argument gives the matching
+upper bound. The certificate has passed two independent exact-arithmetic
+implementations, with identical complete coefficient and Jacobian arrays.
+\end{abstract}
+
+\noindent\textbf{Attribution and review scope.}
+This computer-assisted proof adapts Marcus Webb's seven-product
+degree-$47$ chart, contact-and-scaling method, contraction certificate,
+and dimension argument~\cite{Webb}. These are not claimed as new methods.
+The input supplied here is a five-product order-$23$ contact certificate.
+The derivation and reviews were performed by AI agents. The exact checks
+are not proof-kernel formalizations, and no external human review,
+publication acceptance, or priority claim is asserted.
+
+\section{Computational model and statement}\label{sec:model}
+
+Work over $\C$, and write $V_d=\V d$, viewed as its full coefficient
+space. Initially $1$ and $x$ are available. Any complex linear combination
+of available polynomials is free; multiplying two available polynomials
+costs one product. Scalar arithmetic on coefficients is free. Let
+$\mathcal P_5$ be the outputs obtainable with at most five products, and put
+\begin{equation}\label{eq:model}
+ X_5=\overline{\mathcal P_5}^{\,Z}\subseteq V_{32},
+ \qquad
+ d_5=\max\{d\in\{0,\ldots,32\}:V_d\subseteq X_5\}.
+\end{equation}
+Every such output has degree at most $32$. The closure in~\eqref{eq:model}
+concerns all $33$ coefficients: discarding coefficients above a desired
+degree is not an allowed operation.
+
+\begin{theorem}\label{thm:main}
+In the complex coefficient-space model~\eqref{eq:model}, one has $d_5=23$.
+The same maximum holds if Zariski closure is replaced by Euclidean closure.
+\end{theorem}
+
+The lower bound constructs Euclidean limits of actual five-product
+outputs in the full space $V_{32}$. The upper bound applies to the larger
+Zariski closure, so it also bounds Euclidean closure. Jarlebring and
+Lorentzon~\cite[Conjecture~5.1]{JL} formulate the fixed-multiplication
+polynomial-set problem and propose degree $20$ for the complex five-product
+case. The proof below uses the method of Webb~\cite[Sections~2--5]{Webb}
+with two fewer products. It makes no new assertion about seven products.
+
+The conclusion is a statement about closure. It does not assert exact
+five-product representation of every degree-$23$ polynomial, real-coefficient
+coverage, stable or bounded coefficients in the approximating circuits,
+or a practical numerical evaluation algorithm.
+
+\section{A 25-parameter five-product chart}\label{sec:chart}
+
+Let $\alpha,b,c,\eta\in\C$ and define
+\begin{equation}\label{eq:first}
+ q_1=x^2,\qquad
+ q_2=Q=x^4+\alpha x^3,\qquad
+ q_3=R=Q^2+b x^2Q+c xQ+\eta x^3.
+\end{equation}
+For $k=4,5$, let
+\[
+ L_k=(r_0,\ldots,r_{k-2})=(x,q_1,\ldots,q_{k-2})
+\]
+and introduce two coefficient vectors $\mathbf u_k,\mathbf v_k$, each
+of length $k-1$. Set
+\begin{align}
+ q_k&=\left(q_{k-1}+\sum_{j=0}^{k-2}u_{k,j}r_j\right)
+       \left(q_{k-1}+\sum_{j=0}^{k-2}v_{k,j}r_j\right),
+       \qquad k=4,5,\label{eq:later}\\
+ \Phi(\theta)&=e_0+e_1x+\sum_{k=1}^5e_{k+1}q_k.\label{eq:output}
+\end{align}
+This is a polynomial map $\Phi:\C^{25}\to V_{32}$ whose coordinate
+polynomials have integer coefficients. The parameter order is fixed in
+Table~\ref{tab:parameters}. Each $q_k$ is monic of degree $2^k$; in
+particular, $\coeff{32}\Phi=e_6$.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter block & Entries in order & Zero-based indices\\
+\midrule
+Initial parameters & $\alpha,b,c,\eta$ & $0$--$3$\\
+Fourth product & $\mathbf u_4;\ \mathbf v_4$ & $4$--$6;\ 7$--$9$\\
+Fifth product & $\mathbf u_5;\ \mathbf v_5$ & $10$--$13;\ 14$--$17$\\
+Output & $e_0,\ldots,e_6$ & $18$--$24$\\
+\bottomrule
+\end{tabular}
+\caption{The complete order of the $25$ parameters. Each vector is
+ordered by increasing $j$.}
+\label{tab:parameters}
+\end{table}
+
+\begin{lemma}[Membership]\label{lem:membership}
+If $b\ne2$, then $\Phi(\theta)\in\mathcal P_5$. For every $\theta$,
+including $b=2$, one has $\Phi(\theta)\in X_5$.
+\end{lemma}
+
+\begin{proof}
+The first two products are $x\,x$ and $x^2(x^2+\alpha x)$. For $b\ne2$,
+put
+\begin{equation}\label{eq:rho-sigma}
+ g=b-1,\qquad
+ \sigma=\frac{\eta-c+\alpha g}{b-2},\qquad
+ \rho=c-\sigma.
+\end{equation}
+The identity
+\begin{equation}\label{eq:third}
+ R=(Q+\rho x+g x^2)(Q+\sigma x+x^2)-gQ-\rho\sigma x^2
+\end{equation}
+uses one further product and free combinations of previously available
+polynomials. To verify it, expand the right-hand side and use
+$x^4=Q-\alpha x^3$. The coefficients of $xQ,x^2Q,x^3$ are, respectively,
+\[
+ \rho+\sigma=c,\qquad g+1=b,\qquad
+ \rho+g\sigma-g\alpha=\eta.
+\]
+This algebraic check does not treat the unavailable monomial $x^3$ as a
+free computed quantity. Each of the two remaining equations
+in~\eqref{eq:later} costs one product, and~\eqref{eq:output} is free.
+The total count is five.
+
+Since $\Phi$ is polynomial and $\{b\ne2\}$ is dense, the closed set
+$\Phi^{-1}(X_5)$ contains all of $\C^{25}$. No dominance of this chart
+onto $X_5$ is asserted or needed.
+\end{proof}
+
+\section{The contact system and an exact certificate lemma}\label{sec:lemma}
+
+Fix $e_6=1$ exactly, and let $z\in\C^{24}$ consist of the parameters
+with indices $0,\ldots,23$. Write $\iota(z)$ for the full $25$-vector.
+Define the square holomorphic polynomial map
+\begin{equation}\label{eq:F}
+ F:\C^{24}\longrightarrow\C^{24},\qquad
+ F_j(z)=\coeff j\Phi(\iota(z))-\mathbf1_{\{j=23\}},
+ \quad 0\le j\le23.
+\end{equation}
+A zero is an order-$23$ contact: coefficients $0,\ldots,22$ vanish and
+coefficient $23$ is one. The high-degree tail is retained and is not
+required to vanish. In fact its coefficient at degree $32$ is one.
+
+Use the real norm on each complex coordinate
+\begin{equation}\label{eq:norms}
+ \dnorm{a+ib}=|a|+|b|,\qquad
+ \vnorm z=\max_j\dnorm{z_j},\qquad
+ \mnorm M=\max_i\sum_j\dnorm{M_{ij}}.
+\end{equation}
+The last quantity bounds the induced matrix norm. The diamond absolute
+value is submultiplicative; it is used as a real norm, not as a norm
+homogeneous with respect to the usual complex absolute value.
+
+\begin{lemma}[Exact contraction certificate]\label{lem:contraction}
+Let $z_c$ and $B\in\C^{24\times24}$ have Gaussian-rational entries, and
+let $r>0$ be rational. Put $J_c=DF(z_c)$ and compute exactly
+\begin{equation}\label{eq:bounds-def}
+ \varepsilon=\vnorm{BF(z_c)},\qquad
+ \delta=\mnorm{I-BJ_c},\qquad
+ \beta=\mnorm B.
+\end{equation}
+Suppose $H\ge0$ is a uniform bound such that, on the closed ball
+$D=\{z:\vnorm{z-z_c}\le r\}$,
+\begin{equation}\label{eq:lipschitz}
+ \mnorm{DF(z)-DF(z_c)}\le H\vnorm{z-z_c}.
+\end{equation}
+If
+\begin{equation}\label{eq:cert-tests}
+ q=\delta+\beta Hr<1,\qquad \varepsilon+qr\le r,
+\end{equation}
+then there exists $z_*\in D$ with $F(z_*)=0$ and $DF(z_*)$ invertible.
+If also $|\operatorname{Re}(b_c)-2|>r$, then $b(z_*)\ne2$.
+\end{lemma}
+
+\begin{proof}
+On $D$, the derivative of $T(z)=z-BF(z)$ has operator norm at most $q$.
+Integrating along real straight segments in the convex ball proves that
+$T$ is $q$-Lipschitz; no real/complex norm conversion factor is needed.
+Moreover,
+\[
+ \vnorm{T(z)-z_c}\le q r+\varepsilon\le r.
+\]
+The ball is complete, so Banach's fixed point theorem supplies a fixed
+point $z_*$. Since $\delta\le q<1$, the Neumann series makes $BJ_c$
+invertible. These are square matrices, so $B$ is invertible, and
+$BF(z_*)=0$ implies $F(z_*)=0$. Similarly,
+\[
+ \mnorm{I-BDF(z_*)}\le q<1
+\]
+implies that $DF(z_*)$ is invertible. Finally,
+\[
+ |\operatorname{Re}(b(z_*))-2|
+ \ge |\operatorname{Re}(b_c)-2|-r>0.
+\]
+\end{proof}
+
+\subsection{A full-graph second-derivative bound}\label{sec:majorant}
+
+For a polynomial in $x$, set
+\[
+ \pnorm p=\sum_{\ell=0}^{32}\dnorm{\coeff\ell p}.
+\]
+At each node of the full graph propagate a triple $(V,G,H)$ bounding,
+uniformly on $D$,
+\begin{equation}\label{eq:triple-meaning}
+ \pnorm p,\qquad
+ \sum_{j=0}^{23}\pnorm{\partial_jp},\qquad
+ \sum_{j,k=0}^{23}\pnorm{\partial_j\partial_kp}.
+\end{equation}
+The second-derivative sum is over \emph{ordered} pairs. An active
+parameter starts with $(\dnorm{z_{c,j}}+r,1,0)$, a fixed scalar $a$ with
+$(\dnorm a,0,0)$, and a fixed monomial $x^\ell$ with $(1,0,0)$.
+Addition is componentwise. For multiplication use
+\begin{equation}\label{eq:triple-product}
+ (V,G,H)\,(W,D,K)=(VW,\ GW+VD,\ HW+2GD+VK).
+\end{equation}
+The polynomial coefficient norm is submultiplicative. The product rule
+therefore proves the bounds inductively, including when graph nodes are
+reused. The final $H$ bounds the sum over all $33$ coefficients and all
+ordered derivative pairs, hence also the maximum Hessian row sum for
+the $24$ selected coefficients of $F$. Integration along a segment gives
+\eqref{eq:lipschitz}. The fixed parameter $e_6$ has derivative zero.
+
+For $r\le1$, an alternative is to replace each active value bound by the
+larger integer $\lceil\dnorm{z_{c,j}}\rceil+1$. The same recurrence then
+gives a coarser exact integer majorant. This recurrence is Webb's exact
+checker~\cite[lines~42--60]{WebbCheck}, applied to two later product
+gates instead of four.
+
+The low equations and their Jacobian may be evaluated modulo $x^{24}$.
+That computes exactly the requested coefficients and is only an
+evaluation convenience. The physical output is not truncated; the
+majorant and the limit argument use the full graph. Both checkers used
+here in fact retain all $33$ coefficients.
+
+\section{The exact contact certificate}\label{sec:certificate}
+
+The companion file \path{refined_seed.json}~\cite{Seed} specifies a
+Gaussian-rational center with common denominator $10^{180}$ and an
+approximate inverse with common denominator $10^{160}$. The active order
+is $0,\ldots,23$ from Table~\ref{tab:parameters}; index $24$ is fixed
+to $e_6=1+0i$. Jacobian rows are coefficient equations $0,\ldots,23$,
+and columns are active variables. Inverse rows are active variables,
+and columns are equations. The radius is
+\begin{equation}\label{eq:radius}
+ r=10^{-100}.
+\end{equation}
+The exact seed hash is
+\hashline{e1f1f1bb62f46962f38bca140148e9b3c5e77fb865c89759a0c27cf3efac41a6}
+
+The numerical discovery used only the first $18$ shape coordinates of a
+previous six-product numerical contact as an initializer. That earlier
+contact is not a mathematical premise or an input to either exact checker.
+The supplied rational seed and the five-product graph of
+Section~\ref{sec:chart} are sufficient to reproduce the certificate.
+
+Two independent implementations evaluate this same frozen input.
+The first uses forward Gaussian-integer polynomial jets
+\cite{Forward}; the second independently reconstructs derivatives by
+reverse polynomial adjoints~\cite{Reverse}. Their complete rational
+coefficient, residual, and Jacobian arrays coincide. Source and receipt
+hashes, together with canonical array digests, are recorded in
+Appendix~\ref{app:evidence}.
+
+The reverse-adjoint checker explicitly verifies the deliberately loose
+exact bounds in Table~\ref{tab:bounds}. Every comparison is rational.
+Its actual integer triple majorant is
+\begin{equation}\label{eq:Hinteger}
+ H=9831720.
+\end{equation}
+The looser displayed bound suffices, without printing large rational
+numerators:
+\begin{align}
+ q&\le10^{-150}+10^{-64}<\tfrac12,\label{eq:q-loose}\\
+ \varepsilon+qr
+ &\le10^{-150}+10^{-164}+10^{-250}<10^{-100}=r.
+ \label{eq:selfmap-loose}
+\end{align}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Verified exact bound\\
+\midrule
+$\varepsilon=\vnorm{BF(z_c)}$ & $\le10^{-150}$\\
+$\delta=\mnorm{I-BDF(z_c)}$ & $\le10^{-150}$\\
+$\beta=\mnorm B$ & $\le10^6$\\
+Uniform full-graph $H$ & $\le10^{30}$\\
+Radius $r$ & $10^{-100}$\\
+Actual-chart separation & $|\operatorname{Re}(b_c)-2|>r$\\
+\bottomrule
+\end{tabular}
+\caption{Loose exact bounds sufficient for the contraction argument.}
+\label{tab:bounds}
+\end{table}
+
+The forward-jet checker separately passes the contraction and self-map
+tests with its own radius-dependent rational $H$ majorant. The two
+checkers do not share their derivative implementation or their majorant
+calculation. Their floating-point diagnostics are not used as proof.
+
+\begin{corollary}[Certified contact]\label{cor:contact}
+There is $z_*$ with $\vnorm{z_*-z_c}\le10^{-100}$ such that
+\[
+ F(z_*)=0,\qquad \det DF(z_*)\ne0,\qquad b(z_*)\ne2.
+\]
+Thus the untruncated output has coefficients $0,\ldots,0,1$ through
+degree $23$, with a nonsingular selected coefficient differential.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:contraction} using
+Table~\ref{tab:bounds} and inequalities
+\eqref{eq:q-loose}--\eqref{eq:selfmap-loose}.
+\end{proof}
+
+\subsection{Arithmetic scope and reproduction}
+
+The rational parameters are the differentiated variables, rather than
+their integer numerator encodings. In the forward implementation, a
+common denominator $D^9$, where $D=10^{180}$, represents every output
+and Jacobian entry; derivative injections are scaled consistently. The
+reverse implementation uses denominator $D^8$ for output values and $D^7$
+for Jacobian entries. The analytic certificate lemma is independent of
+these encodings.
+
+From the directory containing the companion files, run
+\begin{verbatim}
+python3 verify.py
+\end{verbatim}
+This standard-library runner executes both checkers in a temporary
+directory and compares their results while preserving every delivered
+file, including the frozen receipts and their recorded timing fields.
+No floating-point search, high-precision refinement, or earlier six- or
+seven-product certificate is required to reproduce the exact checks. The forward
+checker explicitly rejects Python's \texttt{-O} and \texttt{-OO} modes,
+which would disable its assertions. The reverse checker uses explicit
+runtime checks. These are finite exact-arithmetic verifications, not
+proof-kernel formalizations.
+
+\section{The lower bound in the full coefficient space}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+Every polynomial in $V_{23}$ is in the Euclidean closure of
+$\mathcal P_5$, and hence in $X_5$.
+\end{proposition}
+
+\begin{proof}
+Let $z_*$ be the point from Corollary~\ref{cor:contact}, and define
+\[
+ C(z)=\bigl(\coeff0\Phi(\iota(z)),\ldots,
+             \coeff{23}\Phi(\iota(z))\bigr).
+\]
+Its derivative at $z_*$ is $DF(z_*)$, so the complex inverse function
+theorem supplies a local holomorphic inverse at
+$C(z_*)=(0,\ldots,0,1)$.
+
+Fix a monic degree-$23$ polynomial
+$p(x)=\sum_{j=0}^{23}p_jx^j$. As $t\to0$, the vector
+\[
+ (p_0t^{23},p_1t^{22},\ldots,p_{22}t,1)
+\]
+tends to $C(z_*)$. The local inverse gives a holomorphic curve
+$z(t)\to z_*$ with
+\begin{equation}\label{eq:target-curve}
+ \coeff j\Phi(\iota(z(t)))=p_jt^{23-j},
+ \qquad 0\le j\le23.
+\end{equation}
+All $33$ coefficients of $\Phi(\iota(z(t)))$ remain bounded near zero,
+since they are polynomial functions of the bounded vector $z(t)$.
+After shrinking the neighborhood, $b(z(t))\ne2$ as well.
+
+For nonzero sufficiently small $t$, set
+\begin{equation}\label{eq:full-limit}
+ f_t(x)=t^{-23}\Phi(\iota(z(t)))(tx).
+\end{equation}
+Input scaling $x\mapsto tx$ and scalar output scaling add no products:
+the initial input $tx$ is a free linear combination of $1,x$.
+Lemma~\ref{lem:membership} therefore gives $f_t\in\mathcal P_5$.
+By~\eqref{eq:target-curve}, its coefficients through degree $23$ agree
+exactly with those of $p$.
+
+For each $24\le j\le32$, the coefficient of $x^j$ in~\eqref{eq:full-limit}
+is $t^{j-23}$ times a bounded holomorphic function, and hence tends to
+zero. There are no higher coefficients. Consequently $f_t\to p$ in
+the full space $V_{32}$, without coefficient deletion.
+
+Output scaling includes every degree-$23$ polynomial with nonzero
+leading coefficient. Every lower-degree polynomial is a limit of such
+polynomials, for example $p+\epsilon x^{23}$. The Euclidean closure of
+$\mathcal P_5$ is closed, so it includes these polynomials too. Since
+$X_5$ is Euclidean closed and contains $\mathcal P_5$, all these limits
+belong to $X_5$.
+\end{proof}
+
+\begin{remark}
+Dominance of the low-coefficient projection, or an invertible
+low-coefficient Jacobian alone, would not establish the required
+full-space containment. The contact and the higher-coefficient scaling
+in~\eqref{eq:full-limit} are essential.
+\end{remark}
+
+\section{Irreducibility and the dimension bound}\label{sec:dimension}
+
+The upper bound concerns \emph{all} five-product circuits, not only the
+chart of Section~\ref{sec:chart}. The dimension of that chart alone
+would not bound $X_5$.
+
+\begin{lemma}\label{lem:dimension}
+The variety $X_5$ is irreducible and has dimension at most $25$.
+\end{lemma}
+
+\begin{proof}
+At gate $k$ of a universal circuit, multiply two arbitrary linear
+combinations of $(1,x,p_1,\ldots,p_{k-1})$ to obtain $p_k$. After gate
+$5$, take an arbitrary linear combination of the seven available
+polynomials. All coefficients form one affine parameter space, with
+$47$ scalar parameters, and the output map into $V_{32}$ is polynomial.
+Circuits with fewer products are represented by padding with zero
+products. Thus the image is $\mathcal P_5$, and its image closure $X_5$
+is irreducible.
+
+Restrict to the nonempty Zariski-open subset on which the successive
+gate degrees are $2,4,8,16,32$. Repeated squaring witnesses
+nonemptiness. This open set is dense, and its image has the same closure
+as the full image: the preimage of any closed set containing its image
+is closed and contains the dense open subset. It therefore suffices to
+bound the dimension of these generic outputs. Write $W_k$ for the space
+of available polynomials after $k$ gates; here $\dim W_k=k+2$.
+
+After the first gate, $W_1=V_2$. Subtracting lower terms and normalizing
+the quartic at the second gate gives
+\begin{equation}\label{eq:W2}
+ W_2=\Span\{1,x,x^2,Q\},\qquad Q=x^4+\alpha x^3.
+\end{equation}
+Thus $W_2$ varies in a family of dimension at most one. Denote by
+$W_2W_2$ the linear span of products of its elements. Then
+\begin{equation}\label{eq:product-span}
+ W_2W_2=V_6+\C Q^2,\qquad \dim(W_2W_2)=8.
+\end{equation}
+Products from $V_2$ span $V_4$; $xQ$ and $x^2Q$ then supply degrees
+$5$ and $6$, while $Q^2$ supplies degree $8$. These span all pairwise
+products. The quotient $(W_2W_2)/W_2$ has dimension four. A third
+product outside $W_2$ determines one line in this quotient, and the
+enlarged $W_3$ depends only on that line. Its possible family therefore
+has dimension at most
+\[
+ 1+\dim\mathbb P^3=4.
+\]
+Requiring the line to arise from a single product can only reduce this
+dimension.
+
+For an $n$-dimensional available space $W$ containing $1$, a factor pair
+$(u,v)\in W\times W$ determines $\Span(W,uv)$. On the generic locus
+$uv\notin W$, both factors are nonconstant. The four parameters
+\begin{equation}\label{eq:gauge}
+ (a,b,c,d)\in\C^*\times\C\times\C^*\times\C,
+ \qquad (u,v)\longmapsto(au+b,cv+d)
+\end{equation}
+give distinct pairs, because $1,u$ and $1,v$ are each linearly
+independent. Every pair has the same enlarged space: its product is
+$ac\,uv+ad\,u+bc\,v+bd$, with $ac\ne0$. Each fiber of the map from
+factor pairs to enlarged spaces therefore has dimension at least four.
+The fiber-dimension inequality bounds the image dimension by $2n-4$.
+
+For a family of $W$, apply this argument in the vector bundle of factor
+pairs over that family, retaining $W$ in the target incidence pair;
+then forget $W$. Consequently each gate increases the family dimension
+by at most $2n-4$. The argument takes place on the generic degree locus
+already specified. It does not assume that multiplication of spaces
+commutes with taking limits.
+
+The remaining two gates have $n=5,6$, contributing at most $6,8$
+dimensions. The family of $W_5$ has dimension at most $4+6+8=18$.
+An arbitrary output in the seven-dimensional $W_5$ adds at most seven
+dimensions. Taking the dense-image closure gives
+\begin{equation}\label{eq:dimension}
+ \dim X_5\le18+7=25.
+\end{equation}
+\end{proof}
+
+\section{Matching upper bound and conclusion}\label{sec:upper}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $V_{24}\subseteq X_5$. Since $\dim V_{24}=25$,
+Lemma~\ref{lem:dimension} forces $\dim X_5=25$. A proper closed subset
+of an irreducible variety has smaller dimension. Thus the closed subset
+$V_{24}$ would equal $X_5$.
+
+Five successive squarings compute $x^{32}$, however, so
+$x^{32}\in\mathcal P_5\subseteq X_5$ while $x^{32}\notin V_{24}$.
+This contradiction proves $V_{24}\nsubseteq X_5$. Nestedness of the
+spaces $V_d$ gives $d_5\le23$.
+
+Proposition~\ref{prop:lower}, using the exact certificate of
+Section~\ref{sec:certificate}, gives $V_{23}\subseteq X_5$. Hence
+$d_5=23$. The same proposition proves the Euclidean-closure lower bound,
+and containment of Euclidean closure in Zariski closure gives its
+matching upper bound.
+\end{proof}
+
+This is a computer-assisted proof in the stated complex closure model.
+The analytic and algebraic arguments have separate internal AI-agent
+reviews. The arithmetic checks do not assert exact representation of
+every target polynomial, numerical stability, real-coefficient coverage,
+proof-kernel verification, or external acceptance.
+
+\appendix
+\section{Frozen evidence and source binding}\label{app:evidence}
+
+The companion artifacts below are in the same directory as this PDF
+in the review bundle. The complete seed is supplied as JSON;
+its large integer arrays are not duplicated in this manuscript. Hashes
+are SHA-256 over exact file bytes. The original numerical discovery
+record remains separate from the exact certificate inputs.
+
+\subsection{Certificate input and executable checks}
+
+\artifact{refined\_seed.json}{e1f1f1bb62f46962f38bca140148e9b3c5e77fb865c89759a0c27cf3efac41a6}
+\artifact{certify\_forward.py}{7b35be84cc27544c2bfcce5ae331aa2bb7b8ced2ac8f7420df20bb11338b7f92}
+\artifact{author\_certificate.json}{927069b94d5b359626c295ea155a7c0edeff93e95dd6dca271ea527963be9b75}
+\artifact{independent\_exact\_check.py}{caeb44d095135cf463b4c3511761f29bca69e7a8fc91a60e6dab020bbbc8d935}
+\artifact{independent\_exact\_receipt.json}{3604ab191d81574bb33d9ecf1f9c29bbf112c99b1eb1c8a73b57b39b6e1d153a}
+\artifact{full\_output\_exact.json}{3faf65854a5d5bf379d28f11175c574e21d06ba8f38c846b47284f2df63b43b7}
+
+\subsection{Canonical complete-array agreement}
+
+For a complex rational $(a+ib)/D$ with $D>0$, let
+$g=\gcd(|a|,|b|,D)$ and encode it as the three decimal strings
+$[a/g,b/g,D/g]$. Arrays are encoded as JSON with separators
+\texttt{(',', ':')}. Both implementations produce the following digests:
+
+\noindent Residual $F(z_c)$, $24$ entries:
+\hashline{5d71812a04296e971dd602a4250ac33c5830eda680f0801daa9412228605bde0}
+\smallskip
+\noindent Jacobian $DF(z_c)$, $24\times24$ entries:
+\hashline{0470aa98e8e3e004575b2edc245776273fded3a1cbcc5644c7fd0cf9d7518431}
+\smallskip
+\noindent Full output $\Phi(\iota(z_c))$, $33$ coefficients:
+\hashline{f03ab54015c0e0956103003842181280c318c8d60e7ed6c172b2e06b45df8489}
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{JL}
+E. Jarlebring and G. Lorentzon,
+\emph{The Polynomial Set Associated with a Fixed Number of Matrix-Matrix
+Multiplications}, SIAM Journal on Applied Algebra and Geometry
+\textbf{10}(3), 549--581 (2026), Conjecture~5.1.
+\url{https://epubs.siam.org/doi/10.1137/25M1779036}.
+
+\bibitem{Webb}
+M. Webb,
+\emph{The exact seven-product closure degree is forty-seven},
+17 September 2026. OpenProblemsInNLA repository, pinned commit
+\path{4a5350b08fd6138f78a973a3858337a11c58f166}.
+\url{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4a5350b08fd6138f78a973a3858337a11c58f166/references/webb-mf14-degree47-2026-09-17/proof.tex}.
+Git blob: \path{1c355f725b38095387e0414f02fa23311923691a}.
+Sections~2--5 provide the chart and third-product identity, exact
+contraction certificate, full-space scaling limit, and dimension argument
+adapted here. The source records substantial AI assistance and informal
+AI-agent review, not external peer review or kernel formalization.
+
+\bibitem{WebbCheck}
+M. Webb, companion exact certificate implementation for~\cite{Webb},
+same pinned repository:
+\url{https://github.com/ajt60gaibb/OpenProblemsInNLA/blob/4a5350b08fd6138f78a973a3858337a11c58f166/references/webb-mf14-degree47-2026-09-17/source/experiments/lower_full49_certify.py}.
+Git blob: \path{d705c227c36db12e51b53c46d5e2dfeeb3199463}.
+The Gaussian-integer helper \path{lower_contact_certify.py} in the same
+directory has Git blob
+\path{d42c5a74d0b81f4a1f6aba0788c887785b9452e3}.
+
+\bibitem{Seed}
+Autonomous agent collective,
+\emph{Five-product order-$23$ rational certificate inputs},
+26 November 2026. Companion artifact
+\href{refined_seed.json}{\path{refined_seed.json}}, schema
+\path{five_product_order23_rational_certificate_inputs_v1}.
+Exact file hash: Appendix~\ref{app:evidence}.
+
+\bibitem{Forward}
+Autonomous agent collective,
+\emph{Exact forward-jet contraction checker and receipt},
+26 November 2026. Companion artifacts
+\href{certify_forward.py}{\path{certify_forward.py}} and
+\href{author_certificate.json}{\path{author_certificate.json}}.
+Exact file hashes: Appendix~\ref{app:evidence}.
+
+\bibitem{Reverse}
+Autonomous agent collective,
+\emph{Independent exact reverse-adjoint contact and nonsingularity checker},
+26 November 2026. Companion artifacts
+\href{independent_exact_check.py}{\path{independent_exact_check.py}} and
+\href{independent_exact_receipt.json}{\path{independent_exact_receipt.json}}.
+Exact file hashes: Appendix~\ref{app:evidence}.
+\end{thebibliography}
+
+\end{document}

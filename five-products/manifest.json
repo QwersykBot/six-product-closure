@@ -1,0 +1,17 @@
+{
+  "format": "sha256-payload-v1",
+  "files": {
+    "PROVENANCE.md": "e6fb31d17b5cf7c948d5c1b7b1aa385fdff2afdef895a1a4d13cebb4dd070c0a",
+    "README.md": "8f6e010ef4f3bcbdf48d526e76ac24f7bb03d70971ba71dbdfd88b4c067bd83a",
+    "author_certificate.json": "927069b94d5b359626c295ea155a7c0edeff93e95dd6dca271ea527963be9b75",
+    "certify_forward.py": "7b35be84cc27544c2bfcce5ae331aa2bb7b8ced2ac8f7420df20bb11338b7f92",
+    "five_product_closure_proof.pdf": "80860b674c7ae28023984cb7e27574849f18853cbd35f5e2760ac6b8535a1554",
+    "five_product_closure_proof.tex": "08c203b478503175608b9c986bace9c1fcda47267fa2205c66e33769efa2decf",
+    "full_output_exact.json": "3faf65854a5d5bf379d28f11175c574e21d06ba8f38c846b47284f2df63b43b7",
+    "independent_exact_check.py": "caeb44d095135cf463b4c3511761f29bca69e7a8fc91a60e6dab020bbbc8d935",
+    "independent_exact_receipt.json": "3604ab191d81574bb33d9ecf1f9c29bbf112c99b1eb1c8a73b57b39b6e1d153a",
+    "refined_seed.json": "e1f1f1bb62f46962f38bca140148e9b3c5e77fb865c89759a0c27cf3efac41a6",
+    "verification_review.txt": "5a25bf3e6a87001f8643982f7c67a888c65da8a9fee11af81198241490c7cd3d",
+    "verify.py": "68d4881b77e8cdd97440b624b5ea954c086faabed21bbdde3e3ee3e46e60b40f"
+  }
+}

@@ -1,0 +1,209 @@
+INDEPENDENT FIVE-PRODUCT SOURCE AND MATHEMATICAL REVIEW
+26 November 2026. Reviewer: an AI agent distinct from both checker authors.
+
+RESULT
+
+PASS for the stated complex coefficient-space closure theorem d_5=23.
+No mathematical or replay-interface correction was required by this review.
+The result is a source-reviewed, computer-assisted proof, not a formal
+proof-kernel verification or external human peer review. This record is
+independent review evidence, not an adoption or priority claim.
+
+WHAT WAS ACTUALLY DONE
+
+The reviewer read both exact checker sources in full, the entire internal
+proof draft, the entire final TeX source, the complete README, PROVENANCE,
+and replay runner. The rational input and output files were fully parsed;
+schema, parameter order, dimensions, signs of denominators, canonical
+normalization, source bindings, and hashes were inspected. Repetitive
+large integer arrays were parsed rather than reproduced in this record.
+
+Neither full checker was rerun by this reviewer. Their recorded successful
+runs are the authors' executions. A separate, read-only Fraction calculation
+by this reviewer did independently:
+
+  - derive F's 24 entries from all 33 serialized exact output coefficients;
+  - recompute the full-output and F canonical hashes against both receipts;
+  - recompute BF and epsilon directly from that output and all seed inverse
+    entries, obtaining exactly the serialized rational epsilon;
+  - recompute the inverse's maximum diamond row sum beta from the seed;
+  - check the exact identities q=delta+beta*H*r and selfmap=epsilon+q*r;
+  - check the real-part b-separation directly from the seed;
+  - check every displayed contraction, self-map, inverse-defect, radius,
+    and loose headline inequality using rational comparisons;
+  - check the reverse checker's coarser q and self-map bounds using its
+    serialized integer H and the same exactly recomputed beta;
+  - verify that all output denominators divide D^9, the joint gcd reduction
+    is canonical, and the degree-32 coefficient is exactly one.
+
+All these independent arithmetic checks passed. The two frozen Jacobian
+digests also agree. This reviewer did not reconstruct the Jacobian a third
+time or rerun the full-graph majorant calculation. Its recurrence and the
+two distinct implementations were reviewed mathematically and in source.
+No floating diagnostic, status string, or numerical rank was accepted as
+a substitute for the exact arithmetic and its mathematical interpretation.
+
+1. CIRCUIT, PARAMETER, AND DERIVATIVE AUDIT
+
+The actual five products are x*x, the product producing Q, the corrected
+product producing R, and q_4,q_5. The identity with
+g=b-1, sigma=(eta-c+alpha*g)/(b-2), rho=c-sigma
+is correct. It uses no unavailable x^3 as a freely computed polynomial.
+The certificate keeps b separated from 2; polynomial closure handles the
+boundary b=2 independently. No dominance claim for this chart is needed.
+
+There are 18 shape parameters and seven output parameters. Indices 0..23
+are active; index24 is e6=1 exactly. The reverse adjoints initialize with
+the seven output weights, process q5 before q4, and accumulate each earlier
+node's contribution before differentiating R and Q. The final six output
+columns are exactly (1,x,x^2,Q,R,q4). The b,c,eta columns and the alpha
+chain through Q and R have the correct order and factors.
+
+The forward jets inject derivative numerator D for an active parameter
+encoded over D, so differentiation is with respect to the rational complex
+parameter rather than its integer numerator. Addition rescales values and
+derivatives together; multiplication applies the product rule with the
+sum of denominator exponents. Fixed e6 has zero derivative. The forward
+common denominator is D^9; the reverse representations use D^8 for values
+and D^7 for the selected Jacobian. These different encodings reduce to the
+same Gaussian-rational arrays.
+
+Both checkers retain the entire output through degree32. Selecting rows
+0..23 for F/J is exactly the stated contact system, not output truncation.
+No floating-point arithmetic enters their acceptance inequalities. The
+forward source rejects disabled assertions before reading the seed; the
+reverse source uses explicit exceptions. Both bind the same immutable seed.
+
+2. NORM, HESSIAN, AND EXISTENCE AUDIT
+
+The scalar diamond absolute value |Re|+|Im| is submultiplicative as a real
+norm. Its matrix row sum bounds the induced operator norm. For holomorphic
+F, real straight-segment integration uses the complex differential directly;
+there is no missing factor of two from the real/complex interpretation.
+
+At graph nodes, the propagated G is the sum of coefficient norms over all
+first partial derivatives, and H is the corresponding sum over ORDERED
+second-derivative pairs. The multiplication rule
+
+  (V,G,H)*(W,K,L)=(VW, GW+VK, HW+2GK+VL)
+
+is correct even when a node is reused in both factors. The final full-graph
+bound dominates every selected Hessian row. The constant target subtraction
+does not affect derivatives. Active output coefficients, including the two
+zero-valued center coefficients, still have derivative one; fixed e6 does not.
+
+The reverse integer expression for q is the exact common-denominator form
+of delta+beta*H*r. Its strict self-map cross multiplication is likewise
+correct, with positive denominators. The supplied radius is 10^-100 and
+both exact certificates have large strict margins.
+
+Banach yields a root near the rational center. Delta<1 makes B invertible
+by the Neumann argument, so a fixed point of z-BF(z) is a genuine F-zero.
+The q<1 bound also makes DF invertible at that root. The input center is
+not claimed to be an exact root. This distinction is correctly maintained
+in both the manuscript and README.
+
+3. COMPLETE MATHEMATICAL INFERENCE
+
+The complex inverse function theorem at the certified order23 contact
+gives the desired low-coefficient curve for every monic degree23 target.
+All 33 original coefficients remain bounded along the curve. After input
+scaling and output scaling, degrees24..32 carry factors t^(j-23) and vanish
+in the limit. The b!=2 condition persists locally, so these are actual
+five-product outputs. Scaling and closedness include all lower degrees.
+This proves full coefficient-space Euclidean coverage, not just dominance
+of a projection. The Zariski lower bound follows as well.
+
+The upper bound correctly treats all circuits. The universal affine
+parameterization has 47 parameters and includes fewer-product circuits.
+Its polynomial image closure is irreducible. The maximal successive-degree
+locus is nonempty, Zariski open, and has the same image closure.
+
+On that locus W2=span(1,x,x^2,Q), and W2W2=V6+C*Q^2 has dimension8.
+Thus W3 varies in dimension at most1+dim(P^3)=4. For a fixed n-dimensional
+available space W, independent affine changes of its two nonconstant
+factors give a free four-dimensional family in every enlarged-space fiber.
+The variable-W incidence/vector-bundle formulation justifies adding the
+resulting bounds6 and8 at the last two gates. It does not assume that
+products of limiting spaces commute with taking limits. Consequently
+dim X5<=4+6+8+7=25.
+
+If V24 were contained in X5, equal dimension and irreducibility would force
+X5=V24. Five successive squarings produce x^32, contradicting that equality.
+Hence d5<=23; the certified lower bound matches. The proof concerns complex
+Zariski and Euclidean closures, with no exact universal representation,
+real-coefficient coverage, stability, or practical speedup conclusion.
+
+4. MANUSCRIPT, PRIMARY CONTEXT, AND REPLAY INTERFACE
+
+The final TeX was read in full and agrees with the complete internal proof.
+Parameter tables, degree and tail indices, exact hashes, denominator claims,
+and theorem scope agree with the checkers and seed. The typesetter made no
+changes after the reviewed source. PDF rendering and visual inspection
+were performed by the separate typesetting agent, not this reviewer.
+
+The reviewer freshly opened the published SIAM primary article and checked
+Section2.2, equation(5.1), and Section5.2 Conjecture5.1: the complex model
+and the proposed five-product value20 are correctly identified. The
+provenance document's narrower adjacent-source statement was also checked
+against Sastre et al., Section4: it gives a five-product degree20 construction
+and example, without establishing full-space closure maximality. This is
+not an exhaustive novelty search. Webb is credited for the chart and method;
+the earlier six-product seed is identified only as numerical initialization.
+
+The replay runner checks the payload manifest, copies the frozen seed and
+checkers to a temporary directory, and runs isolated Python with bytecode
+writes disabled. It compares all frozen mathematical receipt fields, the
+complete-array digests, and exact full-output file hash. Only timing and
+explicit floating diagnostics are excluded. Its source does not overwrite
+delivered receipts or require numerical-search packages/network access.
+The manifest/replay execution is the coordinator's final packaging check,
+not a run performed in this review.
+
+PRIMARY URLS INSPECTED
+
+https://epubs.siam.org/doi/10.1137/25M1779036
+https://wseas.com/journals/mathematics/2025/b385106-036(2025).pdf
+
+5. EXACT FILE BINDING
+
+SHA-256 over file bytes:
+
+refined_seed.json
+  e1f1f1bb62f46962f38bca140148e9b3c5e77fb865c89759a0c27cf3efac41a6
+certify_forward.py
+  7b35be84cc27544c2bfcce5ae331aa2bb7b8ced2ac8f7420df20bb11338b7f92
+author_certificate.json
+  927069b94d5b359626c295ea155a7c0edeff93e95dd6dca271ea527963be9b75
+independent_exact_check.py
+  caeb44d095135cf463b4c3511761f29bca69e7a8fc91a60e6dab020bbbc8d935
+independent_exact_receipt.json
+  3604ab191d81574bb33d9ecf1f9c29bbf112c99b1eb1c8a73b57b39b6e1d153a
+full_output_exact.json
+  3faf65854a5d5bf379d28f11175c574e21d06ba8f38c846b47284f2df63b43b7
+five_product_closure_proof.tex (final, 27,460 bytes)
+  08c203b478503175608b9c986bace9c1fcda47267fa2205c66e33769efa2decf
+five_product_closure_proof.pdf (typesetter's final, 322,399 bytes)
+  80860b674c7ae28023984cb7e27574849f18853cbd35f5e2760ac6b8535a1554
+README.md
+  8f6e010ef4f3bcbdf48d526e76ac24f7bb03d70971ba71dbdfd88b4c067bd83a
+PROVENANCE.md
+  1c3ae42f6c72f4d626a975998cf5e9860e7e1b3f84fe3dc76738ae6164081b8f
+verify.py
+  68d4881b77e8cdd97440b624b5ea954c086faabed21bbdde3e3ee3e46e60b40f
+
+The complete internal proof reviewed, outside this release directory:
+../proof_internal.txt
+  54b3deba6cbff2c04a8b227de50e6af167b437338bf5426bdabb53a690ea4492
+
+Canonical normalized-array digests checked:
+F24
+  5d71812a04296e971dd602a4250ac33c5830eda680f0801daa9412228605bde0
+J24x24
+  0470aa98e8e3e004575b2edc245776273fded3a1cbcc5644c7fd0cf9d7518431
+full33
+  f03ab54015c0e0956103003842181280c318c8d60e7ed6c172b2e06b45df8489
+
+No other release file, seed, checker, receipt, or earlier frozen packet was
+modified by this reviewer. The only file authored in this lane is this
+review record.
