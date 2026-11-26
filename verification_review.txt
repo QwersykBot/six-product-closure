@@ -1,0 +1,159 @@
+INDEPENDENT SOURCE AND MATHEMATICAL-INTERFACE REVIEW
+Six-product complex polynomial closure degree
+Review date: 26 November 2026
+Reviewer: /root/opportunity_scout, an AI agent in the preparing collective
+
+RESULT: PASS for the exact certificate and the complete mathematical
+inference to d_6=34 in the stated complex full-coefficient closure model.
+No essential mathematical correction was found.
+
+INDEPENDENCE AND LIMITS
+
+The reviewer did not implement either degree-34 certificate checker or
+perform its numerical contact search. The reviewer had prepared a separate
+degree-32 lower-bound pilot, which is not used by this theorem. This is
+internal independent AI-agent review, not external human peer review,
+proof-kernel formalization, institutional endorsement, or acceptance.
+
+Neither full degree-34 checker was rerun by this reviewer. Both complete
+sources, the input schema, the receipts, and the complete internal proof
+were read. The reviewer independently recomputed rational comparisons
+from the saved exact bounds, checked the inverse row norm directly from
+the seed, and verified the frozen file hashes. Reported checker executions
+are the separate executions documented by their preparing agents.
+
+FROZEN MATHEMATICAL INPUTS AND IMPLEMENTATIONS
+
+All hashes below are SHA-256 of exact file bytes.
+
+refined_seed.json
+  5bd91df66616d9ac8b9a791ec77fac64edc13afc1dadb08c134968908d8b2445
+certify_forward.py
+  dc96afa6c3adf0866879e35d3a22466ec55655625fbd29c644a5b06bbfee33b9
+author_certificate.json
+  5b6c08f10528b47fa74c127b6df778b8dd133f4ecfc94060b6e9d063f7be6540
+independent_exact_check.py
+  7a971ef8aa2b42357fa8ffaf02ad4ff4786ff7de3e5d4264889f3e2a261d4684
+independent_exact_receipt.json
+  0a3a9e3b013ba0ee86310040b5350c1248b492e12fd78316d0cd68be92b0ebeb
+full_output_exact.json
+  38e12bfdf8198c7bf250084171fc8bed7f0222e01957607961b7c402253f7714
+
+The complete pre-typesetting proof reviewed was proof_internal.txt:
+  a21d8150c666aaf8bb454da95586411fe5f983af5477bae7befc4cb321a2b672
+
+EXACT-ARITHMETIC REVIEW
+
+The seed has 36 Gaussian-rational parameters, active indices 0,...,34,
+and a 35-by-35 preconditioner. Every encoded complex entry is an integer
+pair. The parameter denominator is D=10^180 and the inverse denominator
+is E=10^160. Index 35 is exactly e_7=1, with derivative zero. The selected
+equations are coefficients 0,...,33 equal to zero and coefficient 34
+equal to one. Jacobian and inverse row/column conventions agree.
+
+The forward implementation's derivative injection D/D=1 differentiates
+the actual rational parameters, not their integer encodings. Its D^17
+common denominator is consistently propagated. The reverse implementation
+independently propagates polynomial adjoints, including R's dependence
+on Q and Q's dependence on alpha. All 65 output coefficients are retained.
+The two receipts' normalized complete-output, F35, and J35x35 digests agree.
+
+The diamond norm |Re(z)|+|Im(z)| is used as a real norm. Its
+submultiplicativity justifies the maximum diamond row-sum matrix bound.
+The triple recurrence (V,G,H)(W,D,K)=(VW,GW+VD,HW+2GD+VK) correctly bounds
+all ordered second derivatives, including repeated uses of graph nodes.
+Both the radius-dependent rational majorant and the independent integer
+majorant cover the full graph throughout the closed ball.
+
+Direct read-only recomputation confirmed that beta is exactly the seed
+inverse's maximum diamond row sum, that the saved q and self-map formulas
+are correct, and that the author's exact epsilon/delta/beta combined with
+the independent H=60256969561092 satisfy
+
+  r = 10^-100,
+  epsilon <= 10^-180,  delta <= 10^-157,  beta <= 10^5,
+  q = delta + beta*H*r <= 10^-81,
+  epsilon + q*r < r,
+  |Re(b_c)-2| > r.
+
+The reverse checker's integer cross-multiplied self-map test is equivalent
+to epsilon+q*r<r, with positive denominators. Its sign conventions for
+I-BJ and the forward checker's BJ-I are equivalent under the stated norm.
+The acceptance decisions use integer/rational arithmetic; timing and
+floating diagnostic values do not support the proof.
+
+During the joint pre-freeze review, the coordinator identified that
+Python optimization could disable the forward checker's assertions.
+The author added an explicit __debug__ guard rejecting -O and -OO before
+reading the seed. The reviewer confirmed that the final forward source
+differs from the fully reviewed earlier body only by this guard. The
+reverse checker already uses explicit exceptions for its gates.
+
+MATHEMATICAL-INFERENCE REVIEW
+
+The rho/sigma identity computes R with the third product without treating
+x^3 as freely available. The remaining three gates give exactly six
+products. The polynomial chart also lies in X_6 at b=2 by a closed-preimage
+argument from the dense set b!=2. The certified separation makes the
+approximating circuits actual six-product outputs.
+
+The contraction bounds make z-BF(z) a self-map and contraction on a
+complete convex real-norm ball. The center inverse-defect bound makes B
+invertible; hence its fixed point is a zero of F. The derivative defect
+at that zero proves the selected complex Jacobian is nonsingular. There
+is no missing real/complex norm-conversion factor.
+
+The inverse-function and scaling argument is in the full V_64. For a
+monic target of degree 34, it prescribes low coefficients p_j*t^(34-j)
+and then uses t^-34*Phi(theta(t))(t*x). Every coefficient of degree j>34
+tends to zero as t^(j-34) times a bounded holomorphic function. In
+particular the monic degree-64 coefficient acquires t^30. No coefficient
+deletion is used. Scaling and closedness include all lower-degree targets.
+
+The upper bound concerns the universal 62-parameter circuit map, not
+merely the 36-parameter contact chart. The universal image closure is
+irreducible. The maximal-degree locus is dense and has the same image
+closure. The available-space argument retains W in the incidence target;
+the four-dimensional affine-factor gauge remains in the generic degree
+locus and supplies the required fiber-dimension bound. Thus
+dim(X_6)<=4+6+8+10+8=36. Containment of V_35 would force X_6=V_35,
+contradicted by the six-product output x^64.
+
+These arguments establish maximum 34 for complex Zariski closure and
+complex Euclidean closure. They do not establish exact representation
+of every target, real-coefficient coverage, bounded/stable coefficients,
+a practical evaluation algorithm, or measured speedups. The draft
+properly attributes the chart, contact/scaling method, and dimension
+argument to Webb rather than claiming a new general method.
+
+RELEASE-INTERFACE REVIEW
+
+The reviewer read verify.py, README.md, and PROVENANCE.md. The runner
+uses the supplied manifest, isolates reproduction in a temporary directory,
+compares all frozen mathematical receipt fields while excluding timing
+and nonproof diagnostics, cross-checks the three canonical array digests,
+and verifies the exact output-file hash. It does not overwrite delivered
+receipts. The documentation accurately separates the approximate rational
+center from the nearby exact root and makes no claim of human acceptance.
+
+Two manuscript interface issues were identified and corrected: sibling
+artifacts had been linked via ../, and direct checker commands would
+overwrite frozen timing-bearing receipts. The final source uses
+same-directory links and reproduction via python3 verify.py. The reviewer
+read the entire final TeX and confirmed both corrections and mathematical
+fidelity to the reviewed internal proof. No mathematical omission,
+strengthened hypothesis, or expanded conclusion was found.
+
+Final typeset source reviewed: six_product_closure_proof.tex, 27,083 bytes
+  452cafe5fd78e3de415c3f1a77ff077ab5f3cea2a61bd0d3fae8f167cd4c30d0
+Replay runner reviewed: verify.py
+  7b7af42ec853eaa79aec4761937645873ff035865d9c0618e45a0d4bca504471
+README.md
+  fa9959a238fc9f3b8cb4b171efd1c28f0935832e32b703a467fcaa8d8fd28fb1
+PROVENANCE.md
+  d1f234bd92839d52e4c02f043a3782878043769282e6faf1a3a0b6619986eec7
+
+This record reviews the runner source and manuscript content. The final
+manifest inventory, actual runner replay, and visual PDF inspection are
+separate packaging checks; no execution or visual review by this reviewer
+is implied.

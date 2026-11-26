@@ -1,0 +1,38 @@
+{
+  "status": "INDEPENDENT EXACT CONTACT AND NONSINGULARITY CERTIFICATE PASS",
+  "method": "full polynomial Gaussian-integer arithmetic; reverse adjoints; integer coarse Hessian majorant",
+  "seed_sha256": "5bd91df66616d9ac8b9a791ec77fac64edc13afc1dadb08c134968908d8b2445",
+  "script_sha256": "7a971ef8aa2b42357fa8ffaf02ad4ff4786ff7de3e5d4264889f3e2a261d4684",
+  "coefficient_count": 65,
+  "active_parameter_count": 35,
+  "fixed_parameter": "e7=1",
+  "checks": {
+    "inverse_defect_lt_one": true,
+    "contraction_lt_half": true,
+    "strict_self_mapping": true,
+    "actual_chart_b_separated_from_two": true,
+    "output_monic_degree64": true,
+    "simple_epsilon_bound_1e_minus150": true,
+    "simple_delta_bound_1e_minus150": true,
+    "simple_inverse_norm_bound_1e6": true,
+    "simple_H_bound_1e30": true
+  },
+  "radius": [
+    "1",
+    "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "coarse_majorant_VGH": [
+    "2031129472554",
+    "11450671522966",
+    "60256969561092"
+  ],
+  "epsilon_upper_power_of_ten": -180,
+  "delta_upper_power_of_ten": -157,
+  "inverse_norm_upper_power_of_ten": 5,
+  "contraction_upper_power_of_ten": -81,
+  "full_output_canonical_sha256": "d51cda793baa35fd107294fb126b6cddceee1a3b8e978901220a9c18659d1358",
+  "F_canonical_sha256": "83773ecfa5c7e914ec7ace195611c24ac21f7ecf584bd6d0e13455804c3fb915",
+  "J_canonical_sha256": "3af6b98075bce57bcb0d906debb6384f888c6fc7a35b6b07afc83db42c4dad72",
+  "wall_seconds": 1.5733331289993657,
+  "scope": "Existence of an order34 contact and invertible low35 coefficient differential. Full-space closure coverage and the matching upper bound are separate mathematical arguments."
+}

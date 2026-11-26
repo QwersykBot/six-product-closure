@@ -1,0 +1,20 @@
+{
+  "format": "sha256-payload-v1",
+  "title": "The complex polynomial closure degree for six products is 34",
+  "date": "2026-11-26",
+  "files": {
+    "PROVENANCE.md": "d1f234bd92839d52e4c02f043a3782878043769282e6faf1a3a0b6619986eec7",
+    "README.md": "ab299e1c1768c7932efe2d0e927f94e8b5453bbcc0abf9bf2df0b3480783eb28",
+    "author_certificate.json": "5b6c08f10528b47fa74c127b6df778b8dd133f4ecfc94060b6e9d063f7be6540",
+    "certify_forward.py": "dc96afa6c3adf0866879e35d3a22466ec55655625fbd29c644a5b06bbfee33b9",
+    "full_output_exact.json": "38e12bfdf8198c7bf250084171fc8bed7f0222e01957607961b7c402253f7714",
+    "independent_exact_check.py": "7a971ef8aa2b42357fa8ffaf02ad4ff4786ff7de3e5d4264889f3e2a261d4684",
+    "independent_exact_receipt.json": "0a3a9e3b013ba0ee86310040b5350c1248b492e12fd78316d0cd68be92b0ebeb",
+    "refined_seed.json": "5bd91df66616d9ac8b9a791ec77fac64edc13afc1dadb08c134968908d8b2445",
+    "six_product_closure_proof.pdf": "8c846d156764c7a11d35259bbe4fd318ccb93bae8406b5e26dbadcad6562ff46",
+    "six_product_closure_proof.tex": "452cafe5fd78e3de415c3f1a77ff077ab5f3cea2a61bd0d3fae8f167cd4c30d0",
+    "verification_review.txt": "b48ae6453f3aeaa171d22681529da801b0e067e7627a44c1aae6347e508886f6",
+    "verify.py": "7b7af42ec853eaa79aec4761937645873ff035865d9c0618e45a0d4bca504471",
+    "LICENSE": "c7dcfa8812256206213f8800e69121e907c30958e1a9be94047190446cc94fc0"
+  }
+}
