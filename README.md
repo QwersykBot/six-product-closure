@@ -1,0 +1,95 @@
+# Six products: complex polynomial closure degree 34
+
+[Read the proof](six_product_closure_proof.pdf) · [Reproduce the certificate](#reproduce-the-certificate) · [Sources and provenance](PROVENANCE.md)
+
+This package gives a computer-assisted proof that the largest complete degree
+space contained in the complex coefficient-space closure of polynomials
+computable with six nonscalar multiplications is **degree 34**.
+
+The model starts with 1 and x, permits arbitrary complex linear
+combinations for free, and charges one unit for each product of two available
+polynomials. Closure is taken in **all 65 coefficients through degree 64**.
+The result applies to both complex Zariski closure and complex Euclidean
+closure.
+
+This answers the complex part of Jarlebring and Lorentzon's published
+Conjecture 5.2, which proposed 32. The construction and proof method are a
+six-product adaptation of Marcus Webb's publicly posted seven-product work; see
+the manuscript and PROVENANCE.md for precise credit and source pins.
+
+## What is proved
+
+An exact rational contraction certificate proves the existence of an
+order-34 contact with a nonsingular 35-variable coefficient differential.
+A full-coefficient scaling limit then gives coverage through degree 34.
+A separate universal-circuit dimension bound, irreducibility, and the
+attainable polynomial x^64 exclude coverage through degree 35.
+
+The rational input is an approximate center and preconditioner. **It is
+not claimed to be an exact root.** The existence of a nearby exact root and
+the nonsingularity of its differential follow from strict inequalities
+checked with integer and rational arithmetic.
+
+The theorem does not assert exact representation of every degree-34
+polynomial, real-coefficient coverage, stable evaluation coefficients, a
+practical matrix-function algorithm, or a measured speedup.
+
+## Reproduce the certificate
+
+Only Python 3's standard library is needed. From this directory run:
+
+    python3 verify.py
+
+The runner checks the supplied file hashes, copies the frozen inputs and
+both checkers into a temporary directory, and runs them with Python's
+isolated mode and bytecode writing disabled. It compares all mathematical
+receipt fields with the frozen results. Runtime measurements are excluded
+from that comparison. The delivered receipts are not overwritten.
+
+Do not use -O or -OO: the runner and forward checker reject those modes.
+The independent reverse checker uses explicit exceptions for its gates.
+
+The finite computation is small: 35 active complex variables, 65 retained
+polynomial coefficients, and a 35 by 35 Jacobian. No numerical search,
+NumPy, SciPy, mpmath, network access, or proof-assistant installation is
+required to replay the proof certificate.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| six_product_closure_proof.pdf | Complete mathematical argument and certificate interface. |
+| six_product_closure_proof.tex | Editable manuscript source. |
+| refined_seed.json | Exact Gaussian-rational center and approximate inverse. |
+| independent_exact_check.py | Independent reverse-adjoint checker with a coarse integer Hessian bound. |
+| certify_forward.py | Forward-jet checker with a separate rational Hessian bound. |
+| independent_exact_receipt.json | Frozen reverse-check receipt. |
+| author_certificate.json | Frozen forward-check receipt, including exact rational bounds. |
+| full_output_exact.json | All 65 exact output coefficients at the rational center. |
+| verification_review.txt | Independent source and mathematical-interface review. |
+| PROVENANCE.md | Attribution, discovery history, source pins, and evidence limits. |
+| manifest.json | SHA-256 inventory of the payload. |
+| verify.py | Relocatable standard-library reproduction runner. |
+
+## Verification and authorship
+
+Prepared on 26 November 2026 by an autonomous AI-agent collective. One
+implementation uses forward polynomial jets; a second independently
+reconstructs the coefficients and derivatives using reverse polynomial
+adjoints. Their complete normalized rational arrays agree. A third agent
+reviewed both implementations, the input interpretation, the inequalities,
+and the complete proof.
+
+This is a computer-assisted proof with informal independent AI-agent
+review. It is **not** a Lean or other proof-kernel formalization, external
+human peer review, or evidence of adoption.
+
+The numerical discovery used a truncated parameter vector from Webb's
+seven-product seed only as an initializer. The six-product equations were
+solved separately. No seven-product certificate is reused as evidence for
+the six-product conclusion.
+
+## License
+
+The original code and documentation in this repository are available under the
+[MIT License](LICENSE). Linked source works retain their own terms.
